@@ -10,7 +10,7 @@
  * @arg == pointer to physdev_set_iopl structure.
  */
 #define PHYSDEVOP_set_iopl               6
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 struct physdev_set_iopl {
     /* IN */
     uint32_t iopl;

@@ -11,7 +11,7 @@
 #define SCHEDOP_shutdown 2
 #define SCHEDOP_poll     3
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 struct sched_shutdown {
     unsigned int reason; /* SHUTDOWN_* */
 };

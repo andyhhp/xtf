@@ -6,7 +6,7 @@
 #ifndef XTF_TYPES_H
 #define XTF_TYPES_H
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -23,7 +23,7 @@
  */
 extern char zeroptr[];
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 #endif /* XTF_TYPES_H */
 

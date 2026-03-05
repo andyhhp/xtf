@@ -10,7 +10,7 @@
  * Create an integer usable in both C and Assembly, even when @p suf is
  * needed.
  */
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define _AC(num, suf) num
 #else
 # define _AC(num, suf) __tok(num, suf)
@@ -40,7 +40,7 @@
 #define MASK_EXTR(v, m) (((v) & (m)) / ((m) & -(m)))
 #define MASK_INSR(v, m) (((v) * ((m) & -(m))) & (m))
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /**
  * Express an abitrary integer @p v as void *.
@@ -52,7 +52,7 @@
  */
 #define _u(v) ((unsigned long)(v))
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 #endif /* XTF_NUMBERS_H */
 
 /*

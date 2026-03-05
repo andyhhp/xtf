@@ -10,7 +10,7 @@
 
 #include <arch/asm_macros.h>
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 
 /**
  * Declare a global symbol.
@@ -87,7 +87,7 @@ name:
     "4:.align 4;"                                \
     ".popsection;")
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XTF_ASM_MACROS_H */
 

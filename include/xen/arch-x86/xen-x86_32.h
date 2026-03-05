@@ -17,7 +17,7 @@
 
 #define __HYPERVISOR_VIRT_START_PAE 0xF5800000UL
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /* Anonymous unions include all permissible names (e.g., al/ah/ax/eax). */
 #define __DECL_REG_LO8(which) union { \
@@ -88,7 +88,7 @@ typedef struct xen_callback xen_callback_t;
 #define INIT_XEN_CALLBACK(_cs, _ip) \
     ((xen_callback_t){ .cs = _cs, .eip = _ip })
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XEN_PUBLIC_ARCH_X86_XEN_X86_32_H */
 

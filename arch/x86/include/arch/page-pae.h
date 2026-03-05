@@ -34,7 +34,7 @@
 #define PAE_L3_PT_SHIFT 30
 #define PAE_L4_PT_SHIFT 39
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /** Integer representation of a PTE. */
 typedef uint64_t pae_intpte_t;
@@ -59,7 +59,7 @@ static inline unsigned int pae_l4_table_offset(unsigned long linear)
 }
 #endif /* __x86_64__ */
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 #endif /* XTF_X86_PAGE_PAE_H */
 
 /*

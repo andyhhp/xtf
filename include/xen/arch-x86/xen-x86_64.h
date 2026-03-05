@@ -20,7 +20,7 @@
 /* Guest exited in SYSCALL context? Return to guest with SYSRET? */
 #define VGCF_in_syscall 0x100
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /* Anonymous unions include all permissible names (e.g., al/ah/ax/eax/rax). */
 #define __DECL_REG_LOHI(which) union { \
@@ -105,7 +105,7 @@ typedef unsigned long xen_callback_t;
 
 #define INIT_XEN_CALLBACK(_cs, _ip) (_ip)
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XEN_PUBLIC_ARCH_X86_XEN_X86_64_H */
 

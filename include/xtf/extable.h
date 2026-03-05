@@ -14,7 +14,7 @@
 #include <xtf/asm_macros.h>
 #include <xtf/macro_magic.h>
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 
 /**
  * Create an exception table entry with custom handler.
@@ -56,7 +56,7 @@
  */
 #define _ASM_TRAP_OK(loc) _ASM_EXTABLE(loc, loc)
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 struct cpu_regs;
 
@@ -96,7 +96,7 @@ const struct extable_entry *search_extable(unsigned long addr);
 
 #include <arch/extable.h>
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XTF_EXTABLE_H */
 

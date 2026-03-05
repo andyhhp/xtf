@@ -7,7 +7,7 @@
 #define XTF_X86_ASM_MACROS_H
 
 /* Generate code fragments appropriately for Assembly or C. */
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 # define __ASM_CODE(x)     x
 # define __ASM_CODE_RAW(x) x
 #else
@@ -39,7 +39,7 @@
 #define _ASM_SI __ASM_REG(si)
 #define _ASM_DI __ASM_REG(di)
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 
 .macro SAVE_ALL
     cld
@@ -102,7 +102,7 @@
 #endif
 .endm
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XTF_X86_ASM_MACROS_H */
 

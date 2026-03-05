@@ -20,7 +20,7 @@
 #define X86_VEC_AVAIL    0x21
 
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /** A guest agnostic represention of IDT information. */
 struct xtf_idte
@@ -42,7 +42,7 @@ struct xtf_idte
 int xtf_set_idte(unsigned int vector,
                  const struct xtf_idte *idte);
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #endif /* XTF_X86_IDT_H */
 

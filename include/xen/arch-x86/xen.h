@@ -15,7 +15,7 @@
 
 #include "cpuid.h"
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 typedef unsigned long xen_pfn_t;
 
 /*
@@ -144,7 +144,7 @@ struct arch_shared_info {
  * may be used for cause any arbitrary instruction to be emulated in the
  * hypervisor's x86 emulator.
  */
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 #define _ASM_XEN_FEP ud2a; .ascii "xen";
 #else
 #define _ASM_XEN_FEP "ud2a; .ascii \"xen\";"

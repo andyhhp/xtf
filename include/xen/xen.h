@@ -62,7 +62,7 @@
 #define __HYPERVISOR_arch_6               54
 #define __HYPERVISOR_arch_7               55
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 typedef uint16_t domid_t;
 #endif
 
@@ -87,7 +87,7 @@ typedef uint16_t domid_t;
 #define VMASST_TYPE_architectural_iopl   4
 
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 struct vcpu_time_info {
     /*
      * Updates to the following values are preceded and followed by an
@@ -241,7 +241,7 @@ typedef struct xen_pv_start_info xen_pv_start_info_t;
 #define SIF_INITDOMAIN    (1u << 1)  /* Is this the initial control domain? */
 
 /* MMU UPDATE operations */
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 struct mmu_update {
 #define MMU_NORMAL_PT_UPDATE      0 /* checked '*ptr = val'. ptr is MA.      */
 #define MMU_MACHPHYS_UPDATE       1 /* ptr = MA of frame to modify entry for */
@@ -351,7 +351,7 @@ typedef struct multicall_entry multicall_entry_t;
 #define MMUEXT_MARK_SUPER       19
 #define MMUEXT_UNMARK_SUPER     20
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 struct mmuext_op {
     unsigned int cmd; /* => enum mmuext_cmd */
     union {
@@ -376,7 +376,7 @@ typedef struct mmuext_op mmuext_op_t;
 /* These are passed as 'flags' to update_va_mapping. They can be ORed. */
 /* When specifying UVMF_MULTI, also OR in a pointer to a CPU bitmap.   */
 /* UVMF_LOCAL is merely UVMF_MULTI with a NULL bitmap pointer.         */
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 enum XEN_UVMF {
     UVMF_NONE             = 0 << 0, /* No flushing at all.   */
     UVMF_TLB_FLUSH        = 1 << 0, /* Flush entire TLB(s).  */
@@ -388,7 +388,7 @@ enum XEN_UVMF {
 };
 #endif
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 typedef struct {
     union {
         void *p;

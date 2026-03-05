@@ -27,7 +27,7 @@
 #define PSE_L1_PT_SHIFT 12
 #define PSE_L2_PT_SHIFT 22
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /** Integer representation of a PTE. */
 typedef uint32_t pse_intpte_t;
@@ -52,7 +52,7 @@ static inline uint64_t unfold_pse36(uint32_t val)
     return (val & ~(0x1ffULL << 13)) | ((val & (0x1ffULL << 13)) << (32 - 13));
 }
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 #endif /* XTF_X86_PAGE_PSE_H */
 
 /*

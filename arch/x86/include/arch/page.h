@@ -88,7 +88,7 @@
 #endif /* CONFIG_PAGING_LEVELS >= 4 */
 
 
-#ifndef __ASSEMBLY__
+#ifndef __ASSEMBLER__
 
 /*
  * Always consider "physical" addresses to be 64bits wide, even in 32bit mode.
@@ -183,7 +183,7 @@ extern intpte_t cr3_target[];
 
 #endif /* CONFIG_HVM */
 
-#endif /* !__ASSEMBLY__ */
+#endif /* !__ASSEMBLER__ */
 
 #endif /* XTF_X86_PAGE_H */
 
