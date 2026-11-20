@@ -25,7 +25,7 @@ endif
 
 xtftestdir := $(xtfdir)/tests
 
-export DESTDIR ARCH xtfdir xtftestdir
+export DESTDIR ARCH CROSS_COMPILE xtfdir xtftestdir
 
 ifeq ($(LLVM),) # GCC toolchain
 CC              := $(CROSS_COMPILE)gcc
@@ -36,7 +36,7 @@ else # LLVM toolchain
 
 # Optional -$NUM version when multiple toolchains are installed
 ver := $(filter -%,$(LLVM))
-CC              := clang$(ver) $(if $(CROSS_COMPILE),--target=$(notdir $(CROSS_COMPILE:%-=%)))
+CC              := clang$(ver)
 LD              := ld.lld$(ver)
 OBJCOPY         := llvm-objcopy$(ver)
 undefine ver
