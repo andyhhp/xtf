@@ -6,7 +6,7 @@ ifeq ($(NAME),)
 $(error NAME should be specified)
 endif
 
-ifeq ($(TEST-ENVS),)
+ifeq ($(strip $(TEST-ENVS)),)
 $(error TEST-ENVS should not be empty)
 endif
 
