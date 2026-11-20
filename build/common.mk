@@ -2,10 +2,10 @@
 
 # Target architecture: ARCH= (e.g. x86_64), defaulting to the build
 # host's (uname -m). SRCARCH names its arch/ and build/ directory.
-SUPPORTED_ARCH := x86
+SUPPORTED_ARCH := x86 riscv
 ARCH := $(or $(ARCH),$(shell uname -m))
 SRCARCH := $(shell echo '$(ARCH)' | \
-    sed -e 's/x86.*/x86/' -e 's/amd64/x86/')
+    sed -e 's/x86.*/x86/' -e 's/amd64/x86/' -e 's/riscv64/riscv/')
 ifeq ($(filter $(SRCARCH),$(SUPPORTED_ARCH)),)
 $(error Architecture '$(ARCH)' not supported)
 endif
@@ -15,7 +15,7 @@ BUILD_PATH := $(ROOT)/build/$(SRCARCH)
 
 ALL_CATEGORIES     := special functional xsa utility in-development
 
-ALL_ENVIRONMENTS   := pv64 pv32pae hvm64 hvm32pae hvm32pse hvm32
+ALL_ENVIRONMENTS   := pv64 pv32pae hvm64 hvm32pae hvm32pse hvm32 riscv64
 
 PV_ENVIRONMENTS    := $(filter pv%,$(ALL_ENVIRONMENTS))
 HVM_ENVIRONMENTS   := $(filter hvm%,$(ALL_ENVIRONMENTS))
@@ -23,6 +23,12 @@ HVM_ENVIRONMENTS   := $(filter hvm%,$(ALL_ENVIRONMENTS))
 comma := ,
 
 COMMON_FLAGS := -pipe -nostdinc -fno-pic -I$(ROOT)/include -I$(ARCH_PATH)/include -MMD -MP
+
+# Clang is a cross compiler on its own: when used with a GNU CROSS_COMPILE
+# toolchain, give it the matching target.
+ifneq ($(and $(CROSS_COMPILE),$(findstring clang,$(CC))),)
+COMMON_FLAGS += --target=$(notdir $(CROSS_COMPILE:%-=%))
+endif
 
 cc-option = $(shell if [ -z "`echo 'int p=1;' | $(CC) $(1) -c -o /dev/null -x c - 2>&1`" ]; \
 			then echo y; else echo n; fi)
