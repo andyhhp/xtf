@@ -1,0 +1,10 @@
+# The last matching pattern takes precedence, so each entry lists every
+# owner of its paths.
+
+*                   @andyhhp
+
+# RISC-V
+/arch/riscv/        @andyhhp @baptleduc
+/build/riscv/       @andyhhp @baptleduc
+/config/default-riscv.cfg.in @andyhhp @baptleduc
+/tests/stubriscv/   @andyhhp @baptleduc
