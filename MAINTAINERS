@@ -1,0 +1,146 @@
+
+	List of maintainers and how to submit changes
+	=============================================
+
+This file is derived from Xen's MAINTAINERS file, with the guidelines and
+check-in policy simplified to suit XTF.
+
+Please try to follow the guidelines below.  This will make things
+easier on the maintainers.  Not all of these guidelines matter for every
+trivial patch so apply some common sense.
+
+1.	Always _test_ your changes, however small, by running the affected
+	tests under Xen.
+
+2.	Make sure your changes compile correctly in multiple
+	configurations. For example, x86 and RISC-V, with both GCC and
+	Clang.
+
+3.	Make your changes available to the relevant maintainers in the
+	list, either as a patch or as a GitHub pull request against
+	https://github.com/andyhhp/xtf. Be prepared to get your changes
+	sent back with seemingly silly requests about formatting and
+	variable names.  These aren't as silly as they seem. One job the
+	maintainers do is to keep things looking the same. See CODING_STYLE.
+
+	PLEASE remember that submissions must be made under the terms
+	of the "Developer's Certificate of Origin" (DCO) and should include
+	a Signed-off-by: line.
+
+4.	Make sure you have the right to send any changes you make. If you
+	do changes at work you may find your employer owns the patch
+	not you.
+
+5.	Happy hacking.
+
+
+Descriptions of section entries:
+
+	M: Maintainer: FullName <address@domain>
+	   Maintainers should be CCed on patches.  At least one of them
+	   needs to approve changes to the covered files.
+	R: Designated reviewer: FullName <address@domain>
+	   Reviewers should be CCed on patches.  However, they do not
+	   have a formal governance role, and are listed here
+	   simply because of their own request.
+	S: Status, one of the following:
+	   Supported:	Someone is actually paid to look after this.
+	   Maintained:	Someone actually looks after it.
+	   Odd Fixes:	It has a maintainer but they don't have time to do
+			much other than throw the odd patch in.
+	   Orphan:	No current maintainer [but maybe you could take the
+			role as you write your new code].
+	F: Files and directories with wildcard patterns.
+	   A trailing slash includes all files and subdirectory files.
+	   F:	arch/x86/	all files in and below arch/x86
+	   F:	arch/x86/*	all files in arch/x86, but not below
+	   One pattern per line.  Multiple F: lines acceptable.
+
+
+	Check-in policy
+	===============
+
+In order for a patch to be checked in, in general, several conditions
+must be met:
+
+1. In order to get a change to a given file committed, it must have
+   the approval of at least one maintainer of that file.
+
+   A patch of course needs Acks from the maintainers of each file that
+   it changes; so a patch which changes arch/riscv/setup.c and
+   common/setup.c would require an Ack from each of the two sets of
+   maintainers.
+
+   See below for rules on nested maintainership.
+
+2. Each change must have appropriate approval from someone other than
+   the person who wrote it.  This can be either:
+
+  a. An Acked-by from a maintainer of the code being touched (a
+     co-maintainer if available, or a more general level maintainer if
+     not available; see the section on nested maintainership)
+
+  b. A Reviewed-by by anyone of suitable stature in the community
+
+3. Sufficient time must have been given for anyone to respond.  This
+   depends in large part upon the urgency and nature of the patch.
+   For a straightforward uncontroversial patch, a day or two may be
+   sufficient; for a controversial patch, a week or two may be better.
+
+4. There must be no "open" objections.
+
+In a case where one person submits a patch and a maintainer gives an
+Ack, the Ack stands in for both the approval requirement (#1) and the
+Acked-by-non-submitter requirement (#2).
+
+In a case where a maintainer themselves submits a patch, the
+Signed-off-by meets the approval requirement (#1); so a Review
+from anyone in the community suffices for requirement #2.
+
+       The meaning of nesting
+       ======================
+
+Some maintainership areas are "nested": for example, there is an entry
+for arch/riscv, and there is a section at the end called "THE REST"
+which covers the whole tree.  The meaning of nesting is that:
+
+1. Under normal circumstances, the Ack of the most specific maintainer
+is both necessary and sufficient to get a change to a given file
+committed.  So a change to arch/riscv/setup.c requires the Ack of a
+RISCV maintainer for that part of the patch.
+
+2. In unusual circumstances, a more general maintainer's Ack can stand
+in for or even overrule a specific maintainer's Ack.  Unusual
+circumstances might include:
+ - The patch is fixing a high-priority issue causing immediate pain,
+ and the more specific maintainer is not available.
+ - The more specific maintainer has not responded either to the
+ original patch, nor to "pings", within a reasonable amount of time.
+ - The more general maintainer wants to overrule the more specific
+ maintainer on some issue. (This should be exceptional.)
+
+
+Maintainers List (try to look for most precise areas first)
+
+		-----------------------------------
+
+Continuous Integration (CI)
+M:	Andrew Cooper <andrew.cooper3@citrix.com>
+R:	Baptiste Le Duc <baptiste.le-duc@vates.tech>
+S:	Maintained
+F:	.github/
+
+RISCV
+M:	Andrew Cooper <andrew.cooper3@citrix.com>
+M:	Baptiste Le Duc <baptiste.le-duc@vates.tech>
+S:	Supported
+F:	arch/riscv/
+F:	build/riscv/
+F:	config/default-riscv.cfg.in
+F:	tests/stubriscv/
+
+THE REST
+M:	Andrew Cooper <andrew.cooper3@citrix.com>
+S:	Maintained
+F:	*
+F:	*/
