@@ -463,14 +463,15 @@ def interpret_selection(opts):
     return tests_from_selection(cats, envs, set(tests), caps)
 
 
+def list_environments():
+    """ List environments """
+
+    for env in sorted(all_environments):
+        print(env)
+
+
 def list_tests(opts):
     """ List tests """
-
-    if opts.environments:
-        # The caller only wants the environment list
-        for env in sorted(all_environments):
-            print(env)
-        return
 
     if not opts.selection:
         raise RunnerError("No tests selected")
@@ -772,6 +773,10 @@ def main():
 
     opts, args = parser.parse_args()
     opts.args = args
+
+    if opts.environments:
+        # The caller only wants the environment list
+        return list_environments()
 
     opts.selection = interpret_selection(opts)
 
