@@ -8,11 +8,12 @@ Currently assumes the presence and availability of the `xl` toolstack.
 from __future__ import print_function
 from __future__ import unicode_literals
 
+import codecs
+import io
 import json
 import os
 import subprocess
 import sys
-from functools import partial
 from optparse import OptionParser
 from os import path
 from subprocess import PIPE
@@ -23,10 +24,34 @@ if sys.version_info >= (3, ):
     basestring = str
 
 
-# Wrap Subprocess functions to use universal_newlines by default
-Popen        = partial(subprocess.Popen, universal_newlines = True)
-subproc_call = partial(subprocess.call, universal_newlines = True)
-check_output = partial(subprocess.check_output, universal_newlines = True)
+def decode(data):
+    """Decode output from Xen or a guest.
+
+    Guests which crash can emit arbitrary bytes on the console, so this must
+    not fail on invalid UTF-8.
+    """
+    return data.decode("utf-8", "replace")
+
+
+def check_output(cmd):
+    """ Run cmd and return its decoded stdout. """
+    return decode(subprocess.check_output(cmd))
+
+
+def line_buffered_stdout():
+    """Return a line-buffered replacement for sys.stdout.
+
+    Characters which can't be represented in the output encoding are
+    replaced, rather than raising an exception.
+    """
+    enc = sys.stdout.encoding or "utf-8"
+
+    if sys.version_info >= (3, ):
+        return io.open(sys.stdout.fileno(), "w", 1,
+                       encoding = enc, errors = "replace")
+
+    return codecs.getwriter(enc)(os.fdopen(sys.stdout.fileno(), "w", 1),
+                                 "replace")
 
 
 # All results of a test, keep in sync with C code report.h.
@@ -474,8 +499,9 @@ def run_test_console(opts, test):
     if not opts.quiet:
         print("Executing '{0}'".format(" ".join(cmd)))
 
-    create = Popen(cmd, stdout = PIPE, stderr = PIPE)
+    create = subprocess.Popen(cmd, stdout = PIPE, stderr = PIPE)
     _, stderr = create.communicate()
+    stderr = decode(stderr)
 
     if create.returncode:
         if opts.quiet:
@@ -487,19 +513,20 @@ def run_test_console(opts, test):
     if not opts.quiet:
         print("Executing '{0}'".format(" ".join(cmd)))
 
-    console = Popen(cmd, stdout = PIPE)
+    console = subprocess.Popen(cmd, stdout = PIPE)
 
     cmd = ['xl', 'unpause', test.vm_name()]
     if not opts.quiet:
         print("Executing '{0}'".format(" ".join(cmd)))
 
-    rc = subproc_call(cmd)
+    rc = subprocess.call(cmd)
     if rc:
         if opts.quiet:
             print("Executing '{0}'".format(" ".join(cmd)))
         raise RunnerError("Failed to unpause VM")
 
     stdout, _ = console.communicate()
+    stdout = decode(stdout)
 
     if console.returncode:
         raise RunnerError("Failed to obtain VM console")
@@ -527,16 +554,17 @@ def run_test_logfile(opts, test):
         print("Using logfile '{0}'".format(logpath))
 
     fd = os.open(logpath, os.O_CREAT | os.O_RDONLY, 0o644)
-    logfile = os.fdopen(fd)
+    logfile = os.fdopen(fd, "rb")
     logfile.seek(0, os.SEEK_END)
 
     cmd = ['xl', 'create', '-F', test.cfg_path()]
     if not opts.quiet:
         print("Executing '{0}'".format(" ".join(cmd)))
 
-    guest = Popen(cmd, stdout = PIPE, stderr = PIPE)
+    guest = subprocess.Popen(cmd, stdout = PIPE, stderr = PIPE)
 
     _, stderr = guest.communicate()
+    stderr = decode(stderr)
 
     if guest.returncode:
         if opts.quiet:
@@ -547,7 +575,7 @@ def run_test_logfile(opts, test):
     line = ""
     for line in logfile.readlines():
 
-        line = line.rstrip()
+        line = decode(line).rstrip()
         if not opts.quiet:
             print(line)
 
@@ -610,7 +638,7 @@ def main():
     """ Main entrypoint """
 
     # Change stdout to be line-buffered.
-    sys.stdout = os.fdopen(sys.stdout.fileno(), 'w', 1)
+    sys.stdout = line_buffered_stdout()
 
     # Normalise $CWD to the directory this script is in
     os.chdir(path.dirname(path.realpath(__file__)))
