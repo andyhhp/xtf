@@ -100,16 +100,15 @@ def env_to_virt_caps(env):
 class TestInstance(object):
     """ Object representing a single test. """
 
-    def __init__(self, arg):
-        """ Parse and verify 'arg' as a test instance. """
-        self.env, self.name, self.variation = parse_test_instance_string(arg)
+    def __init__(self, env, name, variation = None):
+        """Construct a test instance.
 
-        if self.env is None:
-            raise RunnerError("No environment for '{0}'".format(arg))
-
-        if self.variation is None and get_all_test_info()[self.name].variations:
-            raise RunnerError("Test '{0}' has variations, but none specified"
-                              .format(self.name))
+        The parameters are expected to have been verified already.  Use
+        TestInfo.all_instances() to obtain instances.
+        """
+        self.env = env
+        self.name = name
+        self.variation = variation
 
         self.req_caps = env_to_virt_caps(self.env)
         self.req_caps |= {"hap", "shadow"} & set((self.variation, ))
@@ -194,16 +193,9 @@ class TestInfo(object):
         else:
             variations = self.variations
 
-        res = []
-        if variations:
-            for env in envs:
-                for vary in variations:
-                    res.append(TestInstance("test-{0}-{1}~{2}"
-                                            .format(env, self.name, vary)))
-        else:
-            res = [ TestInstance("test-{0}-{1}".format(env, self.name))
-                    for env in envs ]
-        return res
+        return [ TestInstance(env, self.name, vary)
+                 for env in envs
+                 for vary in (variations or [None]) ]
 
     def __repr__(self):
         return "TestInfo({0})".format(self.name)
