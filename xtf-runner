@@ -252,11 +252,15 @@ def parse_test_instance_string(arg):
 
 
 # Cached data from tests/*/info.json
-_all_test_info = {}
+_all_test_info = None
 
 def get_all_test_info():
     """ Open and collate each info.json """
-    if not _all_test_info: # Cache on first request
+    global _all_test_info
+
+    if _all_test_info is None: # Cache on first request
+
+        all_test_info = {}
 
         for test in os.listdir("tests"):
             try:
@@ -267,23 +271,25 @@ def get_all_test_info():
                     if info.name != test:
                         raise ValueError # JSON also looks bad
 
-                    _all_test_info[test] = info
+                    all_test_info[test] = info
 
             except (IOError, # Ignore directories without an info.json
                     ValueError, KeyError, TypeError): # Ignore bad JSON
                 continue
 
+        _all_test_info = all_test_info
+
     return _all_test_info
 
 
 # Cached virt caps
-_virt_caps = set()
+_virt_caps = None
 
 def get_virt_caps():
     """ Query Xen for the virt capabilities of the host """
     global _virt_caps
 
-    if not _virt_caps: # Cache on first request
+    if _virt_caps is None: # Cache on first request
 
         # Filter down to caps we're happy for tests to use
         caps = {"pv", "hvm", "hap", "shadow"}
