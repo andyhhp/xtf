@@ -397,11 +397,8 @@ def tests_from_selection(cats, envs, tests, caps):
     if caps:
         res = [ x for x in res if x.req_caps.issubset(caps) ]
 
-    # Sort the results.  Variation third, Env second and Name first.
-    res = sorted(res, key = lambda test: test.variation or "")
-    res = sorted(res, key = lambda test: test.env)
-    res = sorted(res, key = lambda test: test.name)
-    return res
+    # Sort the results by name, then environment, then variation.
+    return sorted(res, key = lambda x: (x.name, x.env, x.variation or ""))
 
 
 def interpret_selection(opts):
