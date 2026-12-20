@@ -57,7 +57,7 @@ test(char *str, size_t size, const char *fmt, ...)
     return ok;
 }
 
-/* Stringize the arguments, log them, then test them. */
+/* Stringise the arguments, log them, then test them. */
 #define TEST(args...)                          \
     ({ printf("case (%s): ", # args);          \
         if (!test(args)) success = false;      \

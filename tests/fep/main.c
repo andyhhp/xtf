@@ -5,7 +5,7 @@
  * @page test-fep FEP
  *
  * Test the availability of HVM Forced Emulation Prefix (FEP), which
- * allows HVM guest arbitrarily exercise the instruction emulator.
+ * allows HVM guests to arbitrarily exercise the instruction emulator.
  *
  * Returns SUCCESS if FEP is available, FAILURE if not.
  *

@@ -29,7 +29,7 @@ static int isdigit(int c)
  *   - 'l'  - long
  *   - 'll' - long long
  *   - 'z'  - size_t
- * - Mandatory coversion specifier:
+ * - Mandatory conversion specifier:
  *   - signed integer ('d', 'i')
  *   - unsigned integer ('o', 'u', 'x', 'X' uppercase)
  *   - unsigned char ('c')
@@ -49,7 +49,7 @@ static int isdigit(int c)
 #define SIGNED    (1u << 6)
 /* Careful not to overlap with vsnprintf_internal() flags. */
 
-/* Shorthand for ensuring str moves forwards, but not overruning the buffer. */
+/* Shorthand for ensuring str moves forwards, but not overrunning the buffer. */
 #define PUT(c)                                  \
     ({ if ( str < end )                         \
             *str = (c);                         \
@@ -85,11 +85,11 @@ char *fmt_number(char *str, char *end, long long val, unsigned int base,
     if ( !(base == 8 || base == 10 || base == 16) )
         return str;
 
-    /* Override zeropad if we are aligning left or have a specific precsion. */
+    /* Override zeropad if we are aligning left or have a specific precision. */
     if ( (flags & LEFT) || (precision != -1) )
         flags &= ~ZERO;
 
-    /* Signed values only can get explicit svign treatment. */
+    /* Signed values only can get explicit sign treatment. */
     if ( flags & SIGNED )
     {
         if ( val < 0 )
@@ -153,7 +153,7 @@ char *fmt_number(char *str, char *end, long long val, unsigned int base,
         while ( width-- > 0 )
             PUT('0');
 
-    /* If we have too fewer digits than precision, zero pad some more. */
+    /* If we have fewer digits than precision, zero pad some more. */
     while ( i < precision-- )
         PUT('0');
 
@@ -472,7 +472,7 @@ int vsnprintf_internal(char *buf, size_t size, const char *fmt, va_list args,
     if ( str < end )
         *str = '\0';
     /*
-     * Or trucate at the final character if an overrun occurred and buf is not
+     * Or truncate at the final character if an overrun occurred and buf is not
      * 0 length.
      */
     else if ( size > 0 )

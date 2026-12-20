@@ -6,7 +6,7 @@
  *
  * Prints the values of all MSRs which are readable to the guest.
  *
- * @warning As this probes all MSR indicies, it can cause substantial logspam
+ * @warning As this probes all MSR indices, it can cause substantial logspam
  * in Xen from extable fixup, depending on log level.
  *
  * @see tests/msr/main.c

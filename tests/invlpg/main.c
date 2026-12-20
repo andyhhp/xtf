@@ -35,11 +35,11 @@
  * Two mappings are chosen (in this example, the mapping for 4k and 8k
  * physical addresses, but any two will do).  Writes are performed to force a
  * TLB fill, then the A/D bits are cleared in the PTEs.  An `invlpg`
- * instruction is issued to invalidate one of mappings, and further writes are
- * performed.
+ * instruction is issued to invalidate one of the mappings, and further writes
+ * are performed.
  *
  * By inspecting the A/D bits in the PTEs after the second write, it can be
- * determined which mappings where invalidated.  A mapping which wasn't
+ * determined which mappings were invalidated.  A mapping which wasn't
  * invalidated will not require a refill, so the A/D bits will be left clear.
  * A mapping which was invalidated will necessarily require a refill, which
  * will set the A/D bits.
@@ -50,7 +50,7 @@
  * the test is repeated (up to a maximum number of tries).
  *
  * The interaction of segment bases can be identified by issuing an `invlpg`
- * against the first mapping, with a segment base with would shift the linear
+ * against the first mapping, with a segment base which would shift the linear
  * address to the second mapping, by observing which mapping was refilled into
  * the TLB.
  *
@@ -74,7 +74,7 @@
  *
  * This part of the test is applicable to non-paged environments.
  *
- * @todo Find a better way dealing with forced emulation.  Versions of Xen
+ * @todo Find a better way of dealing with forced emulation.  Versions of Xen
  * older than 4.7 crash the domain if they find an invlpg instruction while in
  * hap mode, which is unhelpful when trying to test behaviour.
  *
@@ -92,7 +92,7 @@ const char test_title[] = "Invlpg tests";
 #endif
 
 /**
- * Custom extable handler, linked to all `invlpg` instruction which are
+ * Custom extable handler, linked to all `invlpg` instructions which are
  * expected not to fault.
  */
 static bool ex_fail(struct cpu_regs *regs, const struct extable_entry *ex)
@@ -105,7 +105,7 @@ static bool ex_fail(struct cpu_regs *regs, const struct extable_entry *ex)
     return true;
 }
 
-/** Are both the Accessed and Dirty bits are set in a pagetable entry? */
+/** Are both the Accessed and Dirty bits set in a pagetable entry? */
 static bool test_ad(uint64_t pte)
 {
     return (pte & _PAGE_AD) == _PAGE_AD;
@@ -143,7 +143,7 @@ static unsigned int invlpg_fs_refill(void)
                   _ASM_MAYBE_XEN_FEP
                   "1: invlpg %%fs:0x1000; 2:\n\t" /* Invalidate one page only. */
                   _ASM_EXTABLE_HANDLER(1b, 2b, %P[hnd])
-                  "mov %[zero], 0x1000;\n\t"  /* Expect one TLB entry to refil, */
+                  "mov %[zero], 0x1000;\n\t"  /* Expect one TLB entry to refill, */
                   "mov %[zero], 0x2000;\n\t"  /* depending on %fs base.*/
                   :
                   : [zero] "r" (0),
@@ -167,7 +167,7 @@ static void run_tlb_refill_test(unsigned int (*fn)(void), unsigned int expect)
         /*
          * Tests are racy if a vcpu reschedule happens in the asm blocks, as
          * the TLB on the new vcpu will be empty and extra refills will occur.
-         * If a refil of both entries occurs, repeat the test quickly several
+         * If a refill of both entries occurs, repeat the test quickly several
          * times in the hope that one doesn't hit a reschedule point.
          */
     } while ( ret == 3 && --tries );

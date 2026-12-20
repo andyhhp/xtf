@@ -132,8 +132,8 @@ static unsigned int find_xen_leaves(void)
 /*
  * PV guests should have hypercalls set up by the domain builder, due to the
  * HYPERCALL_PAGE ELFNOTE being filled.  HVM guests have to locate the
- * hypervisor cpuid leaves to find correct MSR to requst that Xen writes a
- * hypercall page.
+ * hypervisor cpuid leaves to find the correct MSR to request that Xen writes
+ * a hypercall page.
  */
 static void init_hypercalls(void)
 {
@@ -148,7 +148,7 @@ static void init_hypercalls(void)
     }
 
     /*
-     * Confirm that the `ret` poision has been overwritten with a real
+     * Confirm that the `ret` poison has been overwritten with a real
      * hypercall page.  At the time of writing, a legitimate hypercall page
      * should start with `movl $0, %eax` or `0xb8 imm32`.
      */
@@ -296,7 +296,7 @@ int arch_get_domid(void)
 /*
  * Common test setup:
  *
- * xtf_has_* indicates the availabiliy of options which require runtime
+ * xtf_has_* indicates the availability of options which require runtime
  * detection.
  */
 bool xtf_has_fep = false;

@@ -23,7 +23,7 @@ extern grant_entry_v2_t gnttab_v2[
     sizeof(gnttab_raw) / sizeof(grant_entry_v2_t)];
 
 /**
- * Map the domains grant table under #gnttab_raw[].
+ * Map the domain's grant table under #gnttab_raw[].
  */
 int arch_map_gnttab(void);
 

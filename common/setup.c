@@ -14,7 +14,7 @@
 /**
  * Entry point into C.
  *
- * Set up the microkernel and invoke the test.  Report the tests status
+ * Set up the microkernel and invoke the test.  Report the test's status
  * afterwards, and shut down.
  */
 void __noreturn xtf_main(void)

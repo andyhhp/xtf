@@ -23,7 +23,7 @@
  * @#DB via other means (IST entry for 64bit, Task Gate for 32bit).
  *
  * This test arranges for such an exploit attempt, but deliberately corrupts
- * the stack point (by inverting the top bit) to increase the chances of a
+ * the stack pointer (by inverting the top bit) to increase the chances of a
  * crash.  The 64bit test will reliably @#DF a vulnerable OS (trying to use a
  * non-canonical stack pointer), while the 32bit test (subject to availability
  * of the instruction) will cause a @#DF if @%esp ends up on an unmapped

@@ -1,7 +1,7 @@
 /**
  * @file include/xtf/numbers.h
  *
- * Primatives for number manipulation.
+ * Primitives for number manipulation.
  */
 #ifndef XTF_NUMBERS_H
 #define XTF_NUMBERS_H
@@ -33,7 +33,7 @@
 
 /**
  * Return a boolean indicating whether @p val is aligned on @p align.  @p
- * align is required to be exact power of two.
+ * align is required to be an exact power of two.
  */
 #define IS_ALIGNED(val, align) (((val) & ((align) - 1)) == 0)
 
@@ -43,7 +43,7 @@
 #ifndef __ASSEMBLER__
 
 /**
- * Express an abitrary integer @p v as void *.
+ * Express an arbitrary integer @p v as void *.
  */
 #define _p(v) ((void*)(unsigned long)(v))
 

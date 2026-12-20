@@ -10,8 +10,8 @@
  * __HYPERVISOR_iret switches the guest from kernel mode into user mode, but
  * the multicall continues irrespective, with no further privilege checks.
  *
- * Some hypercalls expect on being run in kernel mode, and their reference
- * counting depends on this.  It has never been expecting for user code to
+ * Some hypercalls expect to be run in kernel mode, and their reference
+ * counting depends on this.  User code was never expected to be able to
  * execute hypercalls, so the fix is to terminate the multicall once an iret
  * has been encountered.
  *

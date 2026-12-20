@@ -145,7 +145,7 @@ ENDFUNC(stub_\seg\()_\reg)
 
 /*
  * Instantiate `GEN_ABS_STUB foreach segment` and `GEN_REG_STUB foreach
- * segment, foreach register`, calculaing whether the segment needs loading
+ * segment, foreach register`, calculating whether the segment needs loading
  * (implicit %ds, explicit %{e,d,f,g}s), and whether the register needs
  * preserving (depends on the calling ABI).
  */

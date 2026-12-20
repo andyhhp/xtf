@@ -46,7 +46,7 @@ static void __user_text nop_slide(void)
     /*
      * AMD hardware can correctly re-enter the guest with a non-canonical
      * %rip. Use an EXTABLE entry to recover from the architecturally-correct
-     * results of executing ones way into the non-canonical region.
+     * results of executing one's way into the non-canonical region.
      */
     asm volatile ("jmp *%0;"
                   ".Lnop_fixup:"

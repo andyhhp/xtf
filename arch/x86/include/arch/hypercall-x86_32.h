@@ -2,7 +2,7 @@
 #define XTF_X86_32_HYPERCALL_H
 
 /*
- * Hypercall primatives for 32bit
+ * Hypercall primitives for 32bit
  *
  * Inputs: %ebx, %ecx, %edx, %esi, %edi, %ebp (arguments 1-6)
  */

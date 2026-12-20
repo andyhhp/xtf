@@ -6,16 +6,16 @@
  *
  * Advisory: [XSA-168](https://xenbits.xen.org/xsa/advisory-168.html)
  *
- * This vulnerability only affects VT-x hardware, and can only exploited by a
- * guest running with shadow paging.
+ * This vulnerability only affects VT-x hardware, and can only be exploited by
+ * a guest running with shadow paging.
  *
  * The `invlpg` (and `invlpga` on AMD) instructions are specified to be nops
  * for non-canonical addresses.  When using HAP, the instructions are not
  * intercepted, and dealt with by hardware.
  *
  * However with shadow paging, the instructions are intercepted to allow the
- * shadow subsystem to performance maintenance of the shadows themselves.  On
- * VT-x hardware, this ends up turning into a `invvpid` in Xen, which does
+ * shadow subsystem to perform maintenance of the shadows themselves.  On
+ * VT-x hardware, this ends up turning into an `invvpid` in Xen, which does
  * suffer a @#GP on a non-canonical address.
  *
  * To cause Xen to execute an `invvpid` instruction, the address (omitting the

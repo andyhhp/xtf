@@ -11,7 +11,7 @@
  *
  * When a grant is mapped with both host and device mappings as being
  * writeable, and unmapped with two separate unmap hypercalls, one too many
- * references are dropped.  This causes Xen to loose track of one writeable
+ * references are dropped.  This causes Xen to lose track of one writeable
  * mapping.
  *
  * @see tests/xsa-224/main.c
@@ -35,7 +35,7 @@ void test_main(void)
         return xtf_error("Error getting domid\n");
 
     /*
-     * Construct gref 8 to allow frame[] to be mapped by outselves.
+     * Construct gref 8 to allow frame[] to be mapped by ourselves.
      */
     gnttab_v1[8].domid = domid;
     gnttab_v1[8].frame = virt_to_gfn(frame);

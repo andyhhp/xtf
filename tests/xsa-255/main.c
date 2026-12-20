@@ -6,10 +6,10 @@
  *
  * Advisory: [XSA-255](https://xenbits.xen.org/xsa/advisory-255.html)
  *
- * The Grant Table v2 API has includes a set of status frames, which the guest
- * is expected to map in addition to the regular grant frames.  These frames
- * need freeing by Xen if a guest chooses to switch back to Grant Table v1.
- * Such a transition would might occur when invoking a crash kernel.
+ * The Grant Table v2 API includes a set of status frames, which the guest is
+ * expected to map in addition to the regular grant frames.  These frames need
+ * freeing by Xen if a guest chooses to switch back to Grant Table v1.  Such a
+ * transition might occur when invoking a crash kernel.
  *
  * Before XSA-255, Xen failed to check for outstanding mappings of the status
  * frames before freeing the underlying pages.

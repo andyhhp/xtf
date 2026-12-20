@@ -68,7 +68,7 @@ void hpet_init_timer(unsigned int nr, unsigned int irq, uint64_t ticks,
     hpet_write64(HPET_CFG, cfg & ~HPET_CFG_ENABLE);
     hpet_write64(HPET_COUNTER, 0);
 
-    /* Configure timer and setup comparator. */
+    /* Configure timer and set up comparator. */
     hpet_write32(HPET_Tn_CFG(nr), tm.raw);
     hpet_write64(HPET_Tn_CMP(nr), ticks);
 

@@ -11,7 +11,7 @@
  * the superpage is unshadowed.
  *
  * This test constructs such a shadow and attempts to use it.  A fixed Xen
- * should raise a @#PF indicated that reserved bits were set, while a
+ * should raise a @#PF indicating that reserved bits were set, while a
  * vulnerable Xen will create the shadow and allow it to be used.
  * Furthermore, it will crash when the domain shuts down.  This test is unable
  * to distinguish between a test misconfiguration (using hap) and a fixed
@@ -36,8 +36,8 @@ void test_main(void)
     pae_l3_identmap[4] = pte_from_virt(nl2, PF_SYM(U, RW, P));
 
     /*
-     * Create an invalid super-l2e.  Needs to map a GFN large than 2^44 to
-     * trigger the trunction in Xen, and have reserved bits set to help
+     * Create an invalid super-l2e.  Needs to map a GFN larger than 2^44 to
+     * trigger the truncation in Xen, and have reserved bits set to help
      * distinguish buggy shadow from non-buggy shadow or hap.
      */
     nl2[0] = pte_from_gfn(((1ULL << 34) - 1), PF_SYM(PSE, U, RW, P));

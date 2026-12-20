@@ -14,7 +14,7 @@
 /**
  * Tokenise and OR together.
  *
- * For each varadic parameter, tokenise with 't' and OR together.
+ * For each variadic parameter, tokenise with 't' and OR together.
  *
  * @param t   Common stem partial token.
  * @param ... Partial tokens.
@@ -112,7 +112,7 @@
  *
  * @param ... Partial X86_PFEC_ tokens.
  *
- * Eample usage:
+ * Example usage:
  * - PFEC_SYM(I, U, P)
  *   - Insn fetch, User access, Present.
  */

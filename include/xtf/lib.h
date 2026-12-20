@@ -57,7 +57,7 @@ unsigned long exec_user_param(unsigned long (*fn)(unsigned long),
 
 /*
  * Wrapper around exec_user_param(), calling a function which takes no
- * parameters.  p1 is poisioned to catch misuses.
+ * parameters.  p1 is poisoned to catch misuses.
  */
 static inline unsigned long exec_user(unsigned long (*fn)(void))
 {

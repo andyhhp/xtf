@@ -39,7 +39,7 @@ ENTRY(stub_\name)
             int3
         .endif
         .ifc \insn, int_0x3
-            .byte 0xcd, 0x03     /* Some assembers turn `int $3` into `int3`. */
+            .byte 0xcd, 0x03     /* Some assemblers turn `int $3` into `int3`. */
         .endif
         .ifc \insn, icebp
             .byte 0xf1

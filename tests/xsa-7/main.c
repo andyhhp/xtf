@@ -75,8 +75,8 @@ void stub(void);
 /*
  * A page to be mapped at the lower canonical boundary.  The attack needs a
  * SYSCALL instruction at the end.  The rest may be used as a stack by Xen,
- * including a top-of-stack block.  Poison with 0xcc to to make the pointers
- * in the top-of-stack block be non-canonical.
+ * including a top-of-stack block.  Poison with 0xcc to make the pointers in
+ * the top-of-stack block be non-canonical.
  */
 asm (".align 4096;"
      ".skip 4096 - (.L_page_end - stub), 0xcc;"
@@ -141,7 +141,7 @@ void test_main(void)
      * into trouble.  Use XENVER_version for speed and to avoid side effects.
      *
      * Load the bad stack by XCHG-ing %rsp, so ex_gp() can recover the good
-     * stack.  Then jump to stub()'s alias beside the low canonincal boundary.
+     * stack.  Then jump to stub()'s alias beside the low canonical boundary.
      */
     register unsigned long r11 asm ("r11");
     unsigned long tmp;
@@ -163,7 +163,7 @@ void test_main(void)
      * If we're still alive, Xen didn't crash, and ex_gp() (registered by the
      * non-canonical %rip) did trigger and fix up properly.
      */
-    xtf_success("Success: Not vulnerble to XSA-7\n");
+    xtf_success("Success: Not vulnerable to XSA-7\n");
 }
 
 /*

@@ -12,7 +12,7 @@
 #include <arch/exinfo.h>
 
 /**
- * String of the indentified vendor @p v.
+ * String of the identified vendor @p v.
  *
  * @param v Vendor.
  * @return String.

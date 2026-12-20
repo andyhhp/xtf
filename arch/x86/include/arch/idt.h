@@ -22,7 +22,7 @@
 
 #ifndef __ASSEMBLER__
 
-/** A guest agnostic represention of IDT information. */
+/** A guest agnostic representation of IDT information. */
 struct xtf_idte
 {
     unsigned long addr;

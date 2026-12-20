@@ -5,7 +5,7 @@
  * @page test-selftest Selftest
  *
  * Sanity tests for the framework environment and functionality.  Failure of
- * these tests tend to suggest bugs with the framework itself.
+ * these tests tends to suggest bugs with the framework itself.
  *
  * @see tests/selftest/main.c
  */

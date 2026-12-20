@@ -19,14 +19,14 @@ void test_main(void);
 extern const char test_title[];
 
 /**
- * Boolean indicating whether generic Force Emulation Prefix support is
+ * Boolean indicating whether generic Forced Emulation Prefix support is
  * available for the test to use.
  */
 extern bool xtf_has_fep;
 
 /**
- * Boolean indicating whether the test is entirely predicated on the available
- * of the Force Emulation Prefix.
+ * Boolean indicating whether the test is entirely predicated on the
+ * availability of the Forced Emulation Prefix.
  */
 extern bool test_needs_fep;
 

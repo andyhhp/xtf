@@ -10,9 +10,9 @@
  * A bugfix in Xen 4.13 altered CONSOLEIO_write to tolerate passing NUL
  * characters intact, as this is a requirement for various TTY setups.
  *
- * A signed-ness issue with the length calculation lead to a case where Xen
- * will copy between 2 and 4G of guest provided data into a 128 byte object on
- * the stack.
+ * A signedness issue with the length calculation led to a case where Xen
+ * would copy between 2 and 4G of guest provided data into a 128 byte object
+ * on the stack.
  *
  * @see tests/xsa-consoleio-write/main.c
  */

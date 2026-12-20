@@ -14,9 +14,9 @@
  * crosses the -1 -> 0 virtual boundary, while AMD processors raise a
  * segmentation fault.
  *
- * For 16bit code, hardware does not ever truncated @%ip.  @%eip is always
- * used and behaves normally as a 32bit register, including in 16bit protected
- * mode segments, as well as in Real and Unreal mode.
+ * For 16bit code, hardware does not ever truncate @%ip.  @%eip is always used
+ * and behaves normally as a 32bit register, including in 16bit protected mode
+ * segments, as well as in Real and Unreal mode.
  *
  * The upstream change [0640ffb6](https://xenbits.xen.org/gitweb/
  * ?p=xen.git;a=commitdiff;h=0640ffb67fb92e2561c63b9308c27b71281fdd72) broke
@@ -138,7 +138,7 @@ void test_main(void)
     /*
      * Work around suspected Broadwell TLB Erratum
      *
-     * Occasionally, this test failes with:
+     * Occasionally, this test fails with:
      *
      *   --- Xen Test Framework ---
      *   Environment: HVM 64bit (Long mode 4 levels)
@@ -150,7 +150,7 @@ void test_main(void)
      *
      * on Broadwell hardware.  The mapping is definitely present as the
      * memcpy() has already succeeded.  Inserting an invlpg resolves the
-     * issue, sugguesting that there is a race conditon between dTLB/iTLB
+     * issue, suggesting that there is a race condition between dTLB/iTLB
      * handling.
      *
      * Work around the issue for now, to avoid intermittent OSSTest failures

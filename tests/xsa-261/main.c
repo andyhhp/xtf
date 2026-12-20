@@ -7,7 +7,7 @@
  * Advisory: [XSA-261](https://xenbits.xen.org/xsa/advisory-261.html)
  *
  * Before XSA-261, Xen didn't implement IO-APIC interrupt routing for HPET
- * timers properly, and attempting to configure a IRQ above the legacy PIC
+ * timers properly, and attempting to configure an IRQ above the legacy PIC
  * range resulted in an array overrun.
  *
  * This test attempts to configure the non-legacy IRQs for each timer.  If

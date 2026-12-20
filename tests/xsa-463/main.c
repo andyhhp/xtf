@@ -6,8 +6,8 @@
  *
  * Advisory: [XSA-463](https://xenbits.xen.org/xsa/advisory-463.html)
  *
- * StdVGA caching intetionally left a spinlock locked beyond the function that
- * acquired it.
+ * StdVGA caching intentionally left a spinlock locked beyond the function
+ * that acquired it.
  *
  * Commit
  * [046244423898](https://xenbits.xen.org/gitweb/?p=xen.git;a=commitdiff;h=046244423898d422c88c8961136fcd3eaf748d0f)

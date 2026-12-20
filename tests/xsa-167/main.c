@@ -8,11 +8,11 @@
  *
  * The MMUEXT subops MARK_SUPER and UNMARK_SUPER do not perform a range check
  * on the `mfn` parameter before indexing the superframe array.  They do
- * however perform an 2MB alignment check.
+ * however perform a 2MB alignment check.
  *
  * This PoC attempts to mark the largest possible 2MB aligned mfn,
  * `0xffffffffffe00000`, as a superpage.  On a sample Xen, the index into the
- * superframe array causes an attempted deference of the pointer
+ * superframe array causes an attempted dereference of the pointer
  * `0x03ffffffffff8000`, suffering a @#GP fault because of being
  * non-canonical.
  *

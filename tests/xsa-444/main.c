@@ -39,10 +39,11 @@
  *     the guest kernel.  For a 64bit PV guest kernel, this always uses the
  *     SYSRET path out of Xen, and does not trigger a new @#DB.
  *
- *   - A 64bit PV guest kernel leaving it's @#DB handler uses HYPERCALL_iret
- *     in IRET mode rather than SYSRET mode.  This transfers up into Xen via
+ *   - A 64bit PV guest kernel leaving its @#DB handler uses HYPERCALL_iret in
+ *     IRET mode rather than SYSRET mode.  This transfers up into Xen via
  *     SYSCALL (no GDT reads), and leaves Xen via IRET, triggering a new @#DB
- *     and livelocking the guest taking @#DB's on same instruction boundary.
+ *     and livelocking the guest taking @#DB's on the same instruction
+ *     boundary.
  *
  *   - Any IDT delivery which isn't @#DB triggers a new @#DB, causing Xen's
  *     debug handler to observe a @#DB pointing at the ENDBR instruction of

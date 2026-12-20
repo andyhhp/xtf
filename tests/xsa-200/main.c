@@ -8,11 +8,11 @@
  *
  * Before XSA-200, the instruction emulator in Xen had a bug where it
  * incorrectly honoured the legacy operand-size override prefix for
- * `cmpxchg8b`.  This caused it to only read a subset of memory operand, but
- * write back all register state properly, leaking a certain quantity of the
- * hypervisor stack into the guest.
+ * `cmpxchg8b`.  This caused it to only read a subset of the memory operand,
+ * but write back all register state properly, leaking a certain quantity of
+ * the hypervisor stack into the guest.
  *
- * In Xen 4.8 development cycle, the bug was mitigated by accidentally
+ * In the Xen 4.8 development cycle, the bug was mitigated by accidentally
  * causing such an instruction to suffer an unconditional @#UD exception.
  *
  * Construct such a `cmpxchg8b` which should unconditionally fail and write

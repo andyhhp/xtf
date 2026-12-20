@@ -8,12 +8,12 @@
  * processors, which allows a kernel or hypervisor to trap userspace `CPUID`
  * instructions.
  *
- * Xen provides this support to guests, and for HVM guests is the the position
+ * Xen provides this support to guests, and for HVM guests is in the position
  * to offer CPUID Faulting even on hardware which lacks it natively.
  *
  * The native definition of CPUID Faulting is that when enabled, `CPUID`
  * instructions suffer @#GP[0] when executed at CPL > 0.  This behaviour is
- * honoured exactly for HVM guests.  PV guests kernels however execute in ring
+ * honoured exactly for HVM guests.  PV guest kernels however execute in ring
  * 1 (32bit PV) or ring 3 (64bit PV).  For PV guests, the implemented
  * behaviour will cause a @#GP[0] fault when executed in guest userspace.
  *
@@ -131,7 +131,7 @@ void test_main(void)
                     features_enable | MISC_FEATURES_CPUID_FAULTING) )
         return xtf_failure("Fail: Unable to enable CPUID Faulting\n");
 
-    /* Faulting active.  CPUID should fault ouside of the kernel. */
+    /* Faulting active.  CPUID should fault outside of the kernel. */
     printk("Testing CPUID with faulting enabled\n");
     test_cpuid(true);
 

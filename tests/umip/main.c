@@ -263,7 +263,7 @@ void test_main(void)
 
     if ( !cpu_has_umip )
     {
-        xtf_skip("UMIP is not supported, skip the rest of test\n");
+        xtf_skip("UMIP is not supported, skip the rest of the test\n");
 
         if ( !write_cr4_safe(read_cr4() | X86_CR4_UMIP) )
             xtf_failure("UMIP unsupported, but setting CR4 bit succeeded\n");

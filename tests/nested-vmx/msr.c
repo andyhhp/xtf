@@ -1,7 +1,7 @@
 #include "test.h"
 
 /*
- * Guest MSR_FEATURE_CONTROL is set by Xen hypervisor instead by guest
+ * Guest MSR_FEATURE_CONTROL is set by Xen hypervisor instead of by guest
  * firmware or hvmloader, so this test checks whether bits in
  * MSR_FEATURE_CONTROL are set correctly and does not require they are all
  * zero.

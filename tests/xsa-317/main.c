@@ -10,7 +10,7 @@
  * - HVM and 32-bit PV guests allowed to use more than 1024 event channels.
  * - 64-bit guests allowed to use more than 4096 event channels.
  *
- * The testcase will try to allocate more than 4096 event channels. On
+ * The testcase will try to allocate more than 4096 event channels. On a
  * vulnerable platform, Xen will fall over a NULL evtchn bucket pointer.
  *
  * @see tests/xsa-317/main.c
@@ -28,8 +28,8 @@ void test_main(void)
     };
 
     /*
-     * Create more event channels than the 4096 ABI limit.  A fixed Xen, or
-     * not vulnerable configuration, should fail with -ENOSPC eventually.
+     * Create more event channels than the 4096 ABI limit.  A fixed Xen, or a
+     * non-vulnerable configuration, should fail with -ENOSPC eventually.
      */
     for ( i = 0; i < 4100; ++i )
     {

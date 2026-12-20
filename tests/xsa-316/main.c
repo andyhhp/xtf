@@ -6,8 +6,8 @@
  *
  * Advisory: [XSA-316](https://xenbits.xen.org/xsa/advisory-316.html)
  *
- * XSA-316 describes an issue with error handling in GNTTABOP_map_grant
- * operation code.
+ * XSA-316 describes an issue with error handling in the
+ * GNTTABOP_map_grant_ref operation code.
  *
  * Grant table operations are expected to return 0 for success, and a negative
  * number for errors. Some misplaced brackets cause one error path to return 1
@@ -34,7 +34,7 @@ void test_main(void)
         return xtf_error("Error getting domid\n");
 
     /*
-     * Construct gref 8 to allow frame[] to be mapped by ourselves..
+     * Construct gref 8 to allow frame[] to be mapped by ourselves...
      */
     gnttab_v1[8].domid = domid;
     gnttab_v1[8].frame = virt_to_gfn(frame);
@@ -45,7 +45,7 @@ void test_main(void)
         .host_addr = KB(4),
         .flags = GNTMAP_host_map,
         .ref = 8,
-        .dom = 0, /* .. but provide incorrect domain id to map operation. */
+        .dom = 0, /* ... but provide incorrect domain id to map operation. */
     };
 
     /*

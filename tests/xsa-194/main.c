@@ -6,7 +6,7 @@
  *
  * Advisory: [XSA-194](https://xenbits.xen.org/xsa/advisory-194.html)
  *
- * When a guest requests BSD_SYMTAB, Some versions of libelf use a packed
+ * When a guest requests BSD_SYMTAB, some versions of libelf use a packed
  * struct containing an Elf header, and three Section headers.  These headers
  * however are a union of their 32 and 64bit variants, resulting in padding
  * between the headers when building the BSD symtab for a 32bit PV guest.
@@ -15,7 +15,7 @@
  *
  * Spotting leakage in the Elf header is easy.
  *
- * Spotting leakage in the Section headers are not.  All buggy versions of
+ * Spotting leakage in the Section headers is not.  All buggy versions of
  * libelf (to the time of writing) erroneously set Elf32_Ehdr.e_shentsize to
  * sizeof(Elf32_Shdr), despite actually providing sizeof(Elf64_Shdr) per
  * entry.
@@ -66,7 +66,7 @@ void test_main(void)
     /*
      * libelf has some padding between an Elf32_Ehdr and the start of the
      * section header list it writes.  (Specifically, the padding until the
-     * end of a Elf64_Ehdr).
+     * end of an Elf64_Ehdr).
      */
     if ( ehdr->e_ehsize < ehdr->e_shoff )
     {

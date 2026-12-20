@@ -8,7 +8,7 @@
 /*
  * GDT layout:
  *
- * For simplicitly, the gdt is shared as much as possible between different
+ * For simplicity, the gdt is shared as much as possible between different
  * environments.
  *
  *  0 - null

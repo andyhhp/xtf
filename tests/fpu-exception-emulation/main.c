@@ -7,7 +7,7 @@
  * Various control register settings have a uniform effect on whether FPU
  * instructions raise an exception or execute normally.
  *
- * Each of the following %cr0 bits are tested:
+ * Each of the following %cr0 bits is tested:
  * - TS - Task Switched
  * - MP - Monitor Coprocessor
  * - EM - Emulate

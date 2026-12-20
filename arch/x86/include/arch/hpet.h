@@ -3,7 +3,7 @@
  *
  * %x86 HPET register definitions and utility functions.
  *
- * NB: assume the HPET is at it's default address.
+ * NB: assume the HPET is at its default address.
  */
 
 #ifndef XTF_X86_HPET_H
@@ -77,7 +77,7 @@ static inline uint64_t hpet_read_counter(void)
 }
 
 /**
- * Setup and enable a specific HPET timer.
+ * Set up and enable a specific HPET timer.
  */
 void hpet_init_timer(unsigned int nr, unsigned int irq, uint64_t ticks,
                      bool level, bool periodic, bool mode32bit);

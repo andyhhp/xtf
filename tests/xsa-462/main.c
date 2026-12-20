@@ -55,14 +55,14 @@ void test_main(void)
     apic_write(APIC_LVTERR, 0xf);
 
     /*
-     * Send a IPI with an illegal vector to ourselves.
+     * Send an IPI with an illegal vector to ourselves.
      *
      * For non-FEP, this is intentionally not DEST_SELF to reduce the chance
      * that it's accelerated by APICV/AVIC.  This also assumes that vCPU0's
      * APIC_ID is 0, which happens to have always been true in Xen.  FEP
      * follows suit for consistency.
      *
-     * This generates a Send Illegal Vector, which triggers a interrupt
+     * This generates a Send Illegal Vector, which triggers an interrupt
      * through LVTERR.  Doing so further generates a Receive Illegal Vector,
      * which may deadlock Xen.
      */

@@ -6,8 +6,8 @@
  *
  * Advisory: [XSA-308](https://xenbits.xen.org/xsa/advisory-308.html)
  *
- * The VMX VMEntry checks does not like the exact combination of state which
- * occurs when @#DB in intercepted, Single Stepping is active, and blocked by
+ * The VMX VMEntry checks do not like the exact combination of state which
+ * occurs when @#DB is intercepted, Single Stepping is active, and blocked by
  * STI/MovSS is active, despite this being a legitimate state to be in.
  *
  * The exact sequence is the interaction of a MovSS-deferred ICEBP @#DB while

@@ -5,7 +5,7 @@ of tests.  Tests are performed by the microkernel, with a single test (or
 related set) per domain, with common setup, logging and reporting, designed
 with "ease of automation" in mind for the entire suite of tests.
 
-Tests for more generic areas are build multiple times into different
+Tests for more generic areas are built multiple times into different
 microkernels, to test the same functionality from different types of virtual
 machine.
 

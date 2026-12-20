@@ -8,10 +8,10 @@
  *
  * 1.  Xen, before
  *     [46029da12e](https://xenbits.xen.org/gitweb/?p=xen.git;a=commitdiff;h=46029da12e5efeca6d957e5793bd34f2965fa0a1)
- *     failed to initialise the guests debug registers correctly.  On hardware
- *     which supports Restricted Transactional Memory, this becomes visible,
- *     as @%dr6.rtm appears asserted (clear, for backwards compatibility)
- *     despite an RTM @#DB not having occurred.
+ *     failed to initialise the guest's debug registers correctly.  On
+ *     hardware which supports Restricted Transactional Memory, this becomes
+ *     visible, as @%dr6.rtm appears asserted (clear, for backwards
+ *     compatibility) despite an RTM @#DB not having occurred.
  *
  * The following PV tests are implemented:
  *
@@ -22,9 +22,9 @@
  *     (Fixed in Xen 4.11) had a bug whereby some writes to @%dr7 didn't take
  *     immediate effect.
  *
- *     In practice, this renders guest debugging useless, as the guest kernels
- *     context switch of @%dr7 fails to take effect until the next full vcpu
- *     reschedule.
+ *     In practice, this renders guest debugging useless, as the guest
+ *     kernel's context switch of @%dr7 fails to take effect until the next
+ *     full vcpu reschedule.
  *
  * 2.  Xen, before
  *     [f539ae2706](https://xenbits.xen.org/gitweb/?p=xen.git;a=commitdiff;h=f539ae27061c6811fd5e80e0755bf0514e22b977)

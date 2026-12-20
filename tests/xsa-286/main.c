@@ -6,7 +6,7 @@
  *
  * Advisory: [XSA-286](https://xenbits.xen.org/xsa/advisory-286.html)
  *
- * An internal implementaion detail of Xen (the use of linear pagetables)
+ * An internal implementation detail of Xen (the use of linear pagetables)
  * resulted in incorrect pagetable manipulation when intermixing
  * update_va_mapping() and mmu_update() hypercalls.  Construct a scenario to
  * spot this occurring.
@@ -24,7 +24,7 @@
  * actually gets edited by the final update_va_mapping().  If Xen flushes
  * correctly, the second L2=>L1 hierarchy gets edited.
  *
- * As this depends on TLB mappings being retained, which means it is racy with
+ * This depends on TLB mappings being retained, which means it is racy with
  * rescheduling, interrupts or TLB flushing for ancillary reasons.
  *
  * At the time of writing, the 64bit test seems reliable on an otherwise idle
@@ -126,9 +126,9 @@ void test_main(void)
         /*
          * Multicall comprising:
          *
-         * - update_va_mapping(addr, 0, INLVPG)
+         * - update_va_mapping(addr, 0, INVLPG)
          * - mmu_update(&l3t[slot], l2t2)
-         * - update_va_mapping(addr, gfn0 | AD|WR|P, INLVPG)
+         * - update_va_mapping(addr, gfn0 | AD|WR|P, INVLPG)
          */
         mu[0].val = pte_from_virt(l2t2, PF_SYM(AD, RW, P));
         intpte_t nl1e = pte_from_gfn(pfn_to_mfn(0), PF_SYM(AD, RW, P));
@@ -172,7 +172,7 @@ void test_main(void)
 
         /*
          * If Xen retained a stale TLB mapping, then l1t1[0] will have been
-         * edited, despite l1t2[0] being the correct entry to have editied.
+         * edited, despite l1t2[0] being the correct entry to have edited.
          */
         if ( l1t1[0] )
             return xtf_failure("Fail: Xen retained stale linear pt mapping\n");

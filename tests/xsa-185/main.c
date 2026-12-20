@@ -21,7 +21,7 @@
  * implied by the actual pagewalk starting at the appropriate L2 table, and
  * not at the block that @%cr3 is actually pointing at.
  *
- * When running a 32bit PV guest on a 64bit, architectural behaviour needs
+ * When running a 32bit PV guest on a 64bit Xen, architectural behaviour needs
  * maintaining when running on plain 4-level pagetables.  As such, the guest
  * will not set User/RW, and Xen must set them unconditionally on all L3
  * updates, to maintain architectural behaviour.
@@ -45,8 +45,8 @@ void test_main(void)
       * Force the use of slot 2.
       *
       * Slots 0 and 3 are definitely in use, and we only have 4 to choose
-      * from.  Lets hope that nothing import is using the 3rd GB of virtual
-      * address space.
+      * from.  Let's hope that nothing important is using the 3rd GB of
+      * virtual address space.
       */
     unsigned long map_slot = 2;
 
@@ -60,7 +60,7 @@ void test_main(void)
     if ( hypercall_mmu_update(&mu, 1, NULL, DOMID_SELF) )
     {
         printk("  Attempt to create recursive l3 mapping was blocked\n");
-        return xtf_success("Not vulerable to XSA-185\n");
+        return xtf_success("Not vulnerable to XSA-185\n");
     }
 
     /* Construct a pointer in the linear map to l3 table. */

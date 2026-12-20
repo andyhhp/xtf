@@ -10,7 +10,7 @@
  * Use __builtin_???() wherever possible, to allow gcc to perform certain
  * optimisations (e.g. constant folding) otherwise prevented by -fno-builtin.
  *
- * Where optimisations are not possible, the __builtin_???() varient will emit
+ * Where optimisations are not possible, the __builtin_???() variant will emit
  * a call to ???(), which needs implementing in common/libc/
  */
 

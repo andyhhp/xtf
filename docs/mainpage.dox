@@ -9,7 +9,7 @@ tests built using the framework.  (This is not the Xen Project's CI /
 Continuous Integration / automated push gate system.  For that, see
 [OSSTest](https://wiki.xenproject.org/wiki/Osstest).)
 
-The microkernel boots, runs a set of related tests, and report the overall
+The microkernel boots, runs a set of related tests, and reports the overall
 status on the configured consoles.  Automating a suite of tests simply
 involves booting each microkernel and checking the final printed line on the
 guest's console.
@@ -78,7 +78,7 @@ To run tests on a Xen host: (see @ref errata first)
   elsewhere, use `make install DESTDIR=$X xtfdir=$Y` to configure absolute
   paths appropriately for the test system.
 
-- Some tests require the Xen Force Emulation Prefix to function.  FEP
+- Some tests require the Xen Forced Emulation Prefix to function.  FEP
   deliberately opens the x86 instruction emulator to arbitrary testing, and
   should not be enabled in production.  These tests must be run on a
   hypervisor configured with `CONFIG_HVM_FEP` and booted with `'hvm_fep'` to
@@ -91,7 +91,7 @@ To run tests on a Xen host: (see @ref errata first)
 
   A fix [7fe76f02413f](https://sourceware.org/git/
   ?p=binutils-gdb.git;a=commitdiff;h=7fe76f02413fff61566ae52ec80d581da1e264a2)
-  was backported into Bintuils 2.41 stable branch.
+  was backported into the Binutils 2.41 stable branch.
 
 @section further Further Information
 
@@ -129,7 +129,7 @@ eventual bugfixes which caused Xen to inject software exceptions correctly.
 
 The test was deemed, in principle, to be a good project to invest some time in
 and to clean up for more general use.  Naturally therefore, the cleanup
-progressed only in the authors copious free time, when more important tasks
+progressed only in the author's copious free time, when more important tasks
 were not being done.
 
 Moving forward by a year, the author was dismayed to discover that the

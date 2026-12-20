@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Construct an xl configuration file for a test (from various fragments), and
-substitue variables appropriately.
+substitute variables appropriately.
 """
 import os
 import sys

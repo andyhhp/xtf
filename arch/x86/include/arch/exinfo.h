@@ -14,7 +14,7 @@
  * - Bottom 16 bits are error code
  * - Next 8 bits are the entry vector
  * - Next 2 bits are available for tests
- * - Top bit it set to disambiguate @#DE from no exception
+ * - Top bit is set to disambiguate @#DE from no exception
  */
 typedef unsigned int exinfo_t;
 

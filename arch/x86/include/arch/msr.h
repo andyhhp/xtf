@@ -50,7 +50,7 @@ static inline bool rdmsr_safe(uint32_t idx, uint64_t *val)
 }
 
 /**
- * Thin wrapper around an `wrmsr` instruction.  May crash with @#GP[0].
+ * Thin wrapper around a `wrmsr` instruction.  May crash with @#GP[0].
  */
 static inline void wrmsr(uint32_t idx, uint64_t val)
 {
@@ -127,7 +127,7 @@ struct xtf_msr_consistency_test_data
  * Run consistency tests as described by @p t
  *
  * Some MSRs may be passed directly through to guests for performance reasons.
- * This introduces an extra level of complexity for context switching an
+ * This introduces an extra level of complexity for context switching and
  * emulation purposes.
  *
  * To check that synchronisation is working properly, @p t describes an MSR

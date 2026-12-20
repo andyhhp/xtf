@@ -6,16 +6,16 @@
  *
  * Advisory: [XSA-454](https://xenbits.xen.org/xsa/advisory-454.html)
  *
- * Intel and AMD both state that upper half of the GPRs are undefined after
- * leaving 64bit mode.  Despite this, they're typically preserved until the
- * next explicit write of the GPR, because this is the simplest strategy.
+ * Intel and AMD both state that the upper half of the GPRs are undefined
+ * after leaving 64bit mode.  Despite this, they're typically preserved until
+ * the next explicit write of the GPR, because this is the simplest strategy.
  *
  * At the time of XSA-454, HYPERCALL_memory_op()'s compatibility handler makes
  * an unconditional hypercall continuation after the native handler returns,
  * in order to simplify later logic in some subops.
  *
- * This means that hypercall_xlat_continuation() can the preserved upper bits
- * of the GPRs while the vCPU is compatibility mode, and it makes some
+ * This means that hypercall_xlat_continuation() can see the preserved upper
+ * bits of the GPRs while the vCPU is in compatibility mode, and it makes some
  * incorrect assertions about GPR state using BUG_ON().
  *
  * Pick a simple subop (XENMEM_maximum_ram_page takes no argument) and set an

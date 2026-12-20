@@ -4,7 +4,8 @@
 
 @section overview Overview
 
-A test has several important attributes, and are often referred to in the form:
+A test has several important attributes, which are often referred to in the
+form:
 
     test-$ENVIRONMENT-$NAME[~$VARIATION]
 
@@ -13,13 +14,13 @@ providing a single result (See @ref running).
 
 @subsection attr-name Name
 
-A tests name is a unique identifier.  The directory `tests/$NAME/` contains
+A test's name is a unique identifier.  The directory `tests/$NAME/` contains
 all files related to a specific test.  A test has one or more test instances.
 
 
 @subsection attr-category Category
 
-A tests category is a broad delineation of its purpose.  All defined
+A test's category is a broad delineation of its purpose.  All defined
 categories are:
 @dontinclude build/common.mk
 @skipline ALL_CATEGORIES
@@ -49,7 +50,7 @@ Some more specific collections for environments are also available:
 @skipline PV_ENVIRONMENTS
 @until 64BIT_ENVIRONMENTS
 
-An individual test, compiled for more than one environment, will end up with a
+An individual test, compiled for more than one environment, will end up with an
 individual microkernel binary for each specified environment.
 
 @subsection Variations
@@ -143,7 +144,7 @@ each microkernel.  `info.json` contains metadata about the test.
 
 @section install Installing
 
-If XTF in being built in dom0, all paths should be set up to run correctly.
+If XTF is being built in dom0, all paths should be set up to run correctly.
 
     # xl create tests/example/test-hvm64-example.cfg
 

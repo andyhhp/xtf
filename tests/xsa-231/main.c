@@ -7,7 +7,7 @@
  * Advisory: [XSA-231](https://xenbits.xen.org/xsa/advisory-231.html)
  *
  * Before XSA-231, the node parameter in xen_memory_reservation was passed
- * unaudited into the heap allocator, which ASSERT()ed it was range, then
+ * unaudited into the heap allocator, which ASSERT()ed it was in range, then
  * proceeded to write into an array bounded by MAX_NUMANODES.
  *
  * This test loops over all node values in the mem_flags field, and pokes Xen

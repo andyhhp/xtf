@@ -10,7 +10,7 @@
  * vm86 mode, whereby LDTR got loaded with vm86 attributes.
  *
  * On Intel hardware, this causes a vmentry failure because of LDTR
- * consistency checks.  AMD hardware performs less in the way consistency
+ * consistency checks.  AMD hardware performs less in the way of consistency
  * checking, and ends up loading a real LDT starting at 0, which stays around
  * even after context switching back into the kernel.
  *

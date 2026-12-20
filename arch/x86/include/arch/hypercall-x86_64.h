@@ -2,7 +2,7 @@
 #define XTF_X86_64_HYPERCALL_H
 
 /*
- * Hypercall primatives for 64bit
+ * Hypercall primitives for 64bit
  *
  * Inputs: %rdi, %rsi, %rdx, %r10, %r8, %r9 (arguments 1-6)
  */

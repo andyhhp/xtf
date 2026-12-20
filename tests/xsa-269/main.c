@@ -8,13 +8,13 @@
  *
  * Before XSA-269, no reserved bit checking was performed for writes to
  * MSR_DEBUGCTL.  Branch Trace Store isn't virtualised, and must only be
- * accessable to fully trusted guests, as a misconfiguration locks up the
+ * accessible to fully trusted guests, as a misconfiguration locks up the
  * entire host.
  *
- * After XSA-163, vPMU was removed from security support, so the CPUID bit are
- * expected to be hidden, even when the XSA-269 vulnerability is present.
+ * After XSA-163, vPMU was removed from security support, so the CPUID bits
+ * are expected to be hidden, even when the XSA-269 vulnerability is present.
  *
- * This test tries to blindly turn on BTS.  If Xen doesn't hang, is isn't
+ * This test tries to blindly turn on BTS.  If Xen doesn't hang, it isn't
  * vulnerable to XSA-269.
  *
  * @see tests/xsa-269/main.c

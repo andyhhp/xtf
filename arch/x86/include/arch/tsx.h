@@ -13,7 +13,7 @@
  *        _xend();
  *    }
  *    else
- *        // Abort occured
+ *        // Abort occurred
  *
  * ~~~~~
  */

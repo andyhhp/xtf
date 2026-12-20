@@ -13,7 +13,7 @@
  * 62) in the LBR entries.
  *
  * When TSX has been disabled (most usually via microcode), hardware writes
- * LBR records into the MSR load/save area wit the TSX bits cleared.  However
+ * LBR records into the MSR load/save area with the TSX bits cleared.  However
  * with TSX disabled, hardware expects the TSX bits to be part of the linear
  * address in the record (i.e. properly sign extended).
  *
@@ -38,7 +38,7 @@ const char test_title[] = "LBR/TSX VMentry failure test";
 
 static void int3_stub(void)
 {
-    /* Force a LBR record to be generated. */
+    /* Force an LBR record to be generated. */
     asm volatile ("jmp 1f; 1:");
 
     /*

@@ -88,7 +88,7 @@ void test_main(void)
         return xtf_error("Failed to unmap and replace grant[9]\n");
 
     /*
-     * The mapping for 4k linear has been zapped, Re-point it at frame1
+     * The mapping for 4k linear has been zapped.  Re-point it at frame1
      * (again, read only so as not to take another type ref) so the vulnerable
      * unmap sanity checks succeed.
      */
@@ -99,7 +99,7 @@ void test_main(void)
     /*
      * Try to unmap frame1.  If Xen is vulnerable, this will succeed without
      * error.  If Xen is not vulnerable, it should fail with
-     * GNTST_general_error beacuse of unexpected PTE flags.
+     * GNTST_general_error because of unexpected PTE flags.
      */
     struct gnttab_unmap_grant_ref unmap = {
         .host_addr = KB(4),

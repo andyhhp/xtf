@@ -32,7 +32,7 @@
 
 extern uint8_t hypercall_page[PAGE_SIZE];
 
-/* All Xen ABI for includers convenience .*/
+/* All Xen ABI for includers' convenience. */
 #include <xen/argo.h>
 #include <xen/callback.h>
 #include <xen/elfnote.h>
@@ -51,7 +51,7 @@ extern uint8_t hypercall_page[PAGE_SIZE];
 #include <xen/xen.h>
 
 /*
- * Hypercall primatives, compiled for the correct bitness
+ * Hypercall primitives, compiled for the correct bitness
  */
 static inline long hypercall_set_trap_table(const struct xen_trap_info *ti)
 {

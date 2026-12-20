@@ -14,7 +14,7 @@
  * This test masks TF in MSR_FMASK, enables TF and forces a SYSCALL
  * instruction through the emulator.
  *
- * If vulnerable to XSA-204, a single @#DB will be rased at the start of
+ * If vulnerable to XSA-204, a single @#DB will be raised at the start of
  * entry_SYSCALL_64().  If not vulnerable, no @#DB will be seen at all.
  *
  * @see tests/xsa-204/main.c
@@ -50,7 +50,7 @@ static unsigned long __user_text user_force_syscall(void)
 void test_main(void)
 {
     if ( !cpu_has_syscall )
-        return xtf_skip("Skip: SYSCALL not suported\n");
+        return xtf_skip("Skip: SYSCALL not supported\n");
 
     /* Enable SYSCALL/SYSRET. */
     wrmsr(MSR_EFER, rdmsr(MSR_EFER) | EFER_SCE);

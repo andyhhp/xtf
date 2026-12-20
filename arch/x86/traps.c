@@ -40,7 +40,7 @@ void do_exception(struct cpu_regs *regs)
     if ( !safe )
         safe = do_unhandled_exception(regs);
 
-    /* Still unresolved? Give up and panic() with some relevent information. */
+    /* Still unresolved? Give up and panic() with some relevant information. */
     if ( !safe )
     {
         exinfo_t exc = EXINFO(regs->entry_vector, regs->error_code);

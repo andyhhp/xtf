@@ -20,9 +20,9 @@ static void test_vmxon_novmxe(void)
 }
 
 /*
- * Wrapper around stub_vmxon_user(), This stub should always fault for control
- * or permission reasons, but pointing at a supervisor frame is useful to
- * check that Xen doesn't dereference the instructions parameter.
+ * Wrapper around stub_vmxon_user().  This stub should always fault for
+ * control or permission reasons, but pointing at a supervisor frame is useful
+ * to check that Xen doesn't dereference the instruction's parameter.
  */
 static unsigned long __user_text vmxon_in_user(void)
 {
@@ -145,7 +145,7 @@ static void test_vmxon_novmcs_in_root_user(void)
 /**
  * vmxon in VMX root w/ CPL = 0 and w/ current VMCS
  *
- * Expect: VMfailvalid()
+ * Expect: VMfailValid()
  */
 static void test_vmxon_in_root_cpl0(void)
 {

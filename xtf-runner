@@ -111,7 +111,7 @@ class TestInstance(object):
 
 
 class TestInfo(object):
-    """ Object representing a tests info.json, in a more convenient form. """
+    """ Object representing a test's info.json, in a more convenient form. """
 
     def __init__(self, test_json):
         """Parse and verify 'test_json'.
@@ -266,8 +266,8 @@ def get_all_test_info():
 
                     _all_test_info[test] = info
 
-            except (IOError, # Ignore directories without a info.json
-                    ValueError, KeyError, TypeError): # Ingore bad JSON
+            except (IOError, # Ignore directories without an info.json
+                    ValueError, KeyError, TypeError): # Ignore bad JSON
                 continue
 
     return _all_test_info
@@ -286,7 +286,7 @@ def get_virt_caps():
         caps = {"pv", "hvm", "hap", "shadow"}
         caps &= set(check_output(["xl", "info", "virt_caps"]).split())
 
-        # Synthesize a pv32 virt cap by looking at xen_caps
+        # Synthesise a pv32 virt cap by looking at xen_caps
         if ("pv" in caps and
             "xen-3.0-x86_32p" in check_output(["xl", "info", "xen_caps"])):
             caps |= {"pv32"}
@@ -297,7 +297,7 @@ def get_virt_caps():
 
 
 def tests_from_selection(cats, envs, tests, caps):
-    """Given a selection of possible categories, environment and tests, return
+    """Given a selection of possible categories, environments and tests, return
     all tests within the provided parameters.
 
     Multiple entries for each individual parameter are combined or-wise.
@@ -305,7 +305,7 @@ def tests_from_selection(cats, envs, tests, caps):
     special or functional.  envs=['hvm64', 'pv64'] chooses all tests which are
     either pv64 or hvm64.
 
-    Multiple parameter are combined and-wise, taking the intersection rather
+    Multiple parameters are combined and-wise, taking the intersection rather
     than the union.  e.g. cats=['functional'], envs=['pv64'] gets the tests
     which are both part of the functional category and the pv64 environment.
 
@@ -363,7 +363,7 @@ def tests_from_selection(cats, envs, tests, caps):
     if caps:
         res = [ x for x in res if x.req_caps.issubset(caps) ]
 
-    # Sort the results.  Variation third, Env second and Name fist.
+    # Sort the results.  Variation third, Env second and Name first.
     res = sorted(res, key = lambda test: test.variation or "")
     res = sorted(res, key = lambda test: test.env)
     res = sorted(res, key = lambda test: test.name)
@@ -372,7 +372,7 @@ def tests_from_selection(cats, envs, tests, caps):
 
 def interpret_selection(opts):
     """Interpret the argument list as a collection of categories, environments,
-    pseduo-environments and partial and complete test names.
+    pseudo-environments and partial and complete test names.
 
     Returns a list of all test instances within the selection.
     """
@@ -459,7 +459,7 @@ def interpret_result(logline):
 
 
 def run_test_console(opts, test):
-    """ Run a specific, obtaining results via xenconsole """
+    """ Run a specific test, obtaining results via xenconsole """
 
     cmd = ['xl', 'create', '-p', test.cfg_path()]
     if not opts.quiet:
@@ -635,7 +635,7 @@ def main():
             "  A selection is zero or more of any of the following\n"
             "  parameters: Categories, Environments and Tests.\n"
             "  Multiple instances of the same type of parameter are\n"
-            "  unioned while the end result in intersected across\n"
+            "  unioned while the end result is intersected across\n"
             "  types.  e.g.\n"
             "\n"
             "    'functional xsa'\n"

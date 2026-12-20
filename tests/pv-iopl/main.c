@@ -8,9 +8,9 @@
  *
  * Xen cannot actually run PV guests with an IOPL other than 0, or PV guests
  * would be able to play with the real interrupt flag behind Xen's back.
- * Therefore, the guests desired IOPL is shadowed, and consulted when a IO
- * related fault occurs.  Xen either completes the IO on behalf of the guest,
- * or bounces the @#GP fault back to the guest kernel.
+ * Therefore, the guest's desired IOPL is shadowed, and consulted when an
+ * IO-related fault occurs.  Xen either completes the IO on behalf of the
+ * guest, or bounces the @#GP fault back to the guest kernel.
  *
  * The instructions:
  * - `cli`
@@ -192,7 +192,7 @@ static bool vmassist_should_fault(enum mode mode, unsigned int iopl)
     /*
      * Kernel has vCPL 0, userspace has vCPL 3.
      *
-     * Kenrel should never fault, while userspace should only not fault at
+     * Kernel should never fault, while userspace should only not fault at
      * iopl 3.
      */
     if ( mode == KERN )

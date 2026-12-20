@@ -60,7 +60,7 @@ void vmx_collect_data(void)
 }
 
 /*
- * Read the VM Instruction Error code from the VMCS.  It is the callers
+ * Read the VM Instruction Error code from the VMCS.  It is the caller's
  * responsibility to ensure that the VMCS is valid in context.
  */
 static exinfo_t get_vmx_insn_err(void)

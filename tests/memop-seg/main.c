@@ -14,7 +14,7 @@
 
  * 2. Instructions encoded with an explicit segment override prefix will use
  *    the specified segment for their operand.  However, in 64bit mode with
- *    deprecated most of the segmentation model, the @%es, @%cs, @%ss and @%ds
+ *    most of the segmentation model deprecated, the @%es, @%cs, @%ss and @%ds
  *    segment overrides are ignored and have no effect.
  *
  * This test uses the fact that @%ss can be distinguished from other segments

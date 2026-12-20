@@ -1,9 +1,9 @@
 /**
  * @file tests/swint-emulation/lowlevel.h
  *
- * Declarations of stubs and labels in generated in lowlevel.S
+ * Declarations of stubs and labels generated in lowlevel.S
  *
- * Nomaclature:
+ * Nomenclature:
  * - `stub_$X_$Y()`
  *   - Stub function executing instruction `$X` with prefix `$Y`.
  * - `stub_user_$X_$Y()`

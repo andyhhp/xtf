@@ -7,7 +7,7 @@
  * Advisory: [XSA-339](https://xenbits.xen.org/xsa/advisory-339.html)
  *
  * Xen, in the fix for XSA-44, started raising @#GP in the guest for a
- * SYSENTER with NT set.  This is buggy to begin with, but combined with
+ * SYSENTER with NT set.  This is buggy to begin with, but combined with a
  * separate bug for 32bit PV guests, which caused the fault to be raised
  * twice.
  *
@@ -94,7 +94,7 @@ bool do_unhandled_exception(struct cpu_regs *regs)
     /*
      * Second buggy #GP, not a security issue.  Invoked with SYSENTER
      * semantics, so all calling state discarded.  Don't clobber EXINFO_AVAIL0
-     * in the fault information if we're unwnding the XSA case.
+     * in the fault information if we're unwinding the XSA case.
      */
     if ( ex == EXINFO_SYM(GP, 0) && regs->ip == 0 &&
          (regs->cs & X86_SEL_RPL_MASK) == 3 )

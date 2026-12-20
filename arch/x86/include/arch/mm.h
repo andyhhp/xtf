@@ -17,9 +17,9 @@
  *   MFN - Machine Frame Number
  *           What Xen writes into its pagetables.
  *   PFN - Pseudophysical Frame Number
- *           A linear idea of a guests physical address space.
+ *           A linear idea of a guest's physical address space.
  *
- * For HVM, PFN == GFN, and MFN is strictly irrelevent.
+ * For HVM, PFN == GFN, and MFN is strictly irrelevant.
  * For PV,  MFN == GFN != PFN.
  *
  * XTF memory layout.

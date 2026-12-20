@@ -159,8 +159,8 @@ const char *xenstore_read(const char *path)
     if ( hdr.len > XENSTORE_PAYLOAD_MAX )
     {
         /*
-         * Xenstored handed back too much data.  Drain it safely attempt to
-         * prevent the protocol from stalling.
+         * Xenstored handed back too much data.  Drain it safely in an attempt
+         * to prevent the protocol from stalling.
          */
         while ( hdr.len )
         {

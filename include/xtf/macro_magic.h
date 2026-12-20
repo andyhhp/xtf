@@ -1,7 +1,7 @@
 /**
  * @file include/xtf/macro_magic.h
  *
- * Varadic macro helpers - Here be many dragons.
+ * Variadic macro helpers - Here be many dragons.
  */
 #ifndef XTF_MACRO_MAGIC_H
 #define XTF_MACRO_MAGIC_H
@@ -17,7 +17,7 @@
 #define STR(x) _STR(x)
 
 /**
- * Count the number of varadic arguments provided.
+ * Count the number of variadic arguments provided.
  *
  * <pre>
  *   VA_NARGS()     => 0
@@ -34,14 +34,14 @@
     VA_NARGS_(X,##__VA_ARGS__, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)
 
 /**
- * Call a macro variation, based on the number of varadic arguments.
+ * Call a macro variation, based on the number of variadic arguments.
  *
  * @param macro Partial token to call a variation of.
  * @param c1    Constant parameter to pass through.
- * @param ...   Varadic arguments to pass through.
+ * @param ...   Variadic arguments to pass through.
  *
- * Tokenises 'macro' with the count of varadic arguments, passing 'c1' and the
- * varadic arguments.
+ * Tokenises 'macro' with the count of variadic arguments, passing 'c1' and
+ * the variadic arguments.
  *
  * <pre>
  *   VAR_MACRO_C1(m, c)          => m0(c)
@@ -59,7 +59,7 @@
     VAR_MACRO_C1_(macro, c1, VA_NARGS(__VA_ARGS__), ##__VA_ARGS__)
 
 /**
- * Evalute whether the CONFIG_ token @p x is defined
+ * Evaluate whether the CONFIG_ token @p x is defined
  *
  * Suitable for use in an `if ()` condition, even if @p x is not defined.
  * Will strictly evaluate to 0 or 1.

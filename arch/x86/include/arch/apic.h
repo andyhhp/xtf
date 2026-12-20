@@ -23,7 +23,7 @@
 
 #define APIC_ESR        0x280
 #define   APIC_SIV                0x00020 /* Send Illegal Vector */
-#define   APIC_RIV                0x00040 /* Recieve Illegal Vector */
+#define   APIC_RIV                0x00040 /* Receive Illegal Vector */
 
 #define APIC_ICR        0x300
 #define   APIC_DM_FIXED           0x00000

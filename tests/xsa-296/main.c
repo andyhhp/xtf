@@ -79,8 +79,8 @@ void test_main(void)
      *  - t1 is an L3 (64bit) or an L2xen (32bit)
      *
      *  * L4 validation is performed with preemption, but without actually
-     *    checking, so it needs to decend a level before the hypercall will
-     *    hit a contination point.
+     *    checking, so it needs to descend a level before the hypercall will
+     *    hit a continuation point.
      */
     t2[3] = pte_from_virt(t1, PF_SYM(P));
     vcpu1_ctx.ctrlreg[3] = xen_pfn_to_cr3(virt_to_gfn(t2));

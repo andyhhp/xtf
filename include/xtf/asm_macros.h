@@ -45,7 +45,7 @@ name:
 
 /**
  * Declare a string with label @p name and value @p val.  It is placed in the
- * mergable string section, is declared as data, and has its size set.
+ * mergeable string section, is declared as data, and has its size set.
  * @param name String name.
  * @param val String content.
  */
