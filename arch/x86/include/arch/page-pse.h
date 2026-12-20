@@ -15,7 +15,7 @@
 /** PSE pagetable entries are 32 bits wide. */
 #define PSE_PTE_ORDER 2
 
-/** PAE pagetables encode 10 bits of index. */
+/** PSE pagetables encode 10 bits of index. */
 #define PSE_PT_ORDER 10
 
 /** @{ */

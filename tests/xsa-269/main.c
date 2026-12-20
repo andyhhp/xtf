@@ -11,7 +11,7 @@
  * accessable to fully trusted guests, as a misconfiguration locks up the
  * entire host.
  *
- * After XSA-169, vPMU was removed from security support, so the CPUID bit are
+ * After XSA-163, vPMU was removed from security support, so the CPUID bit are
  * expected to be hidden, even when the XSA-269 vulnerability is present.
  *
  * This test tries to blindly turn on BTS.  If Xen doesn't hang, is isn't

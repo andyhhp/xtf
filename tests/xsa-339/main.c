@@ -116,7 +116,7 @@ void test_main(void)
     switch ( fault )
     {
     case EXINFO_AVAIL0:
-        return xtf_failure("Fail: Vulnerable to XSA-399\n");
+        return xtf_failure("Fail: Vulnerable to XSA-339\n");
 
     case 0:
     case EXINFO_SYM(UD, 0):

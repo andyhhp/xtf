@@ -42,7 +42,7 @@ static const struct xtf_idte idte = {
     .dpl  = 3,
 };
 
-/* Virtual 8068 task. */
+/* Virtual 8086 task. */
 env_tss vm86_tss __aligned(16) =
 {
     .eflags = X86_EFLAGS_VM | X86_EFLAGS_IOPL | X86_EFLAGS_MBS,

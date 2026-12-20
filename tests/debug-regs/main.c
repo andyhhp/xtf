@@ -11,7 +11,7 @@
  *     failed to initialise the guests debug registers correctly.  On hardware
  *     which supports Restricted Transactional Memory, this becomes visible,
  *     as @%dr6.rtm appears asserted (clear, for backwards compatibility)
- *     despite an RTM @#DE not having occurred.
+ *     despite an RTM @#DB not having occurred.
  *
  * The following PV tests are implemented:
  *

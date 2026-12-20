@@ -11,7 +11,7 @@
  * typically default to %%ds if not specified.  The selector is not relevant
  * however for a destination register operand.
  *
- * Before XSA-122, an enumeration representing an explicit segment override on
+ * Before XSA-123, an enumeration representing an explicit segment override on
  * a register destination instruction wasn't dropped, and would be stashed in
  * a union, aliasing the lower half of a pointer into the register block on
  * the stack.

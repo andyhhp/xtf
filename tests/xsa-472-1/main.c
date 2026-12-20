@@ -27,7 +27,7 @@ void test_main(void)
      * If we're still alive here, Xen didn't crash, so the NULL pointer
      * dereference is not present.
      */
-    xtf_success("Success: Not vulnerable to XSA-470 (CVE-2025-27466)\n");
+    xtf_success("Success: Not vulnerable to XSA-472 (CVE-2025-27466)\n");
 }
 
 /*

@@ -6,8 +6,8 @@
  *
  * Advisory: [XSA-213](https://xenbits.xen.org/xsa/advisory-213.html)
  *
- * Before XSA-213, Xen would allow the use of __HYPERCALL_iret in a multicall.
- * __HYPERCALL_iret switches the guest from kernel mode into user mode, but
+ * Before XSA-213, Xen would allow the use of __HYPERVISOR_iret in a multicall.
+ * __HYPERVISOR_iret switches the guest from kernel mode into user mode, but
  * the multicall continues irrespective, with no further privilege checks.
  *
  * Some hypercalls expect on being run in kernel mode, and their reference

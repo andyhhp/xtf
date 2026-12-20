@@ -164,7 +164,7 @@ void test_main(void)
             return xtf_error("Error: cannot populate gfn %lx: %ld\n", tsc_gfn, rc);
     }
 
-    xtf_success("Success: Probably not vulnerable to XSA-470 (CVE-2025-58143)\n");
+    xtf_success("Success: Probably not vulnerable to XSA-472 (CVE-2025-58143)\n");
 }
 
 /*

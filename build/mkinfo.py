@@ -3,7 +3,7 @@
 import json
 import sys
 
-# Usage: mkcfg.py $OUT $NAME $CATEGORY $ENVS $VARIATIONS
+# Usage: mkinfo.py $OUT $NAME $CATEGORY $ENVS $VARIATIONS
 _, out, name, cat, envs, variations = sys.argv
 
 template = {

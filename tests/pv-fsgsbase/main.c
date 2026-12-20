@@ -207,7 +207,7 @@ void test_main(void)
 
     /* Check we can turn CR4.FSGSBASE off again. */
     if ( pv_write_cr4_safe(cr4) )
-        xtf_failure("Fail: Unable to enable CR4.FSGSBASE\n");
+        xtf_failure("Fail: Unable to disable CR4.FSGSBASE\n");
 
     /* Check that {RD,WR}{FS,GS}BASE instructions are disabled again. */
     test_fsgsbase_insns(true);

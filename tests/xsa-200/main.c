@@ -7,7 +7,7 @@
  * Advisory: [XSA-200](https://xenbits.xen.org/xsa/advisory-200.html)
  *
  * Before XSA-200, the instruction emulator in Xen had a bug where it
- * incorrectly honoured the legacy operand-side override prefix for
+ * incorrectly honoured the legacy operand-size override prefix for
  * `cmpxchg8b`.  This caused it to only read a subset of memory operand, but
  * write back all register state properly, leaking a certain quantity of the
  * hypervisor stack into the guest.
