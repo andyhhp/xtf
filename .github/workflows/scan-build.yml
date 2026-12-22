@@ -2,18 +2,29 @@ name: scan-build
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   scan-build:
 
+    # Skip PRs from branches in this repo; the push event already covers them.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
 
     steps:
     - name: Install
       run: |
         sudo apt-get update -q
-        sudo apt-get install clang-tools-14
+        sudo apt-get install -y clang-tools-14
 
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Scan-build
       run: |
