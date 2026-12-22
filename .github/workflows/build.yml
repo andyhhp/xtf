@@ -16,7 +16,7 @@ jobs:
     # Skip PRs from branches in this repo; the push event already covers them.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
 
     steps:
@@ -41,34 +41,46 @@ jobs:
       run: pre-commit run --show-diff-on-failure --color=always --all-files
 
   C:
-    name: "C Builds"
+    name: "C (${{ matrix.arch }}, ${{ matrix.compiler }})"
 
     # Skip PRs from branches in this repo; the push event already covers them.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
 
     strategy:
       matrix:
-        arch: [x86]
-        compiler: [llvm-12, llvm-13, llvm-14]
-
+        # Each compiler is built on the newest Ubuntu which packages it.
+        # 24.04: GCC 9,10,  Clang/LLVM 14-16
+        # 26.04: GCC 11-15, Clang/LLVM 17-22
         include:
-          - arch: x86
-            compiler: gcc-9
-          - arch: x86
-            compiler: gcc-10
-          - arch: x86
-            compiler: gcc-11
-          - arch: x86
-            compiler: gcc-12
+          # Ubuntu 24.04: compilers no longer packaged in 26.04.
+          - { os: ubuntu-24.04, arch: x86, compiler: gcc-9 }
+          - { os: ubuntu-24.04, arch: x86, compiler: gcc-10 }
+          - { os: ubuntu-26.04, arch: x86, compiler: gcc-11 }
+          - { os: ubuntu-26.04, arch: x86, compiler: gcc-12 }
+          - { os: ubuntu-26.04, arch: x86, compiler: gcc-13 }
+          - { os: ubuntu-26.04, arch: x86, compiler: gcc-14 }
+          - { os: ubuntu-26.04, arch: x86, compiler: gcc-15 }
 
-          - arch: x86
-            compiler: clang-12
-          - arch: x86
-            compiler: clang-13
-          - arch: x86
-            compiler: clang-14
+          # Clang-15 has a regression handling asm %P constraints which wasn't
+          # fixed until 16.  Skip it.
+          - { os: ubuntu-24.04, arch: x86, compiler: clang-14 }
+          - { os: ubuntu-24.04, arch: x86, compiler: clang-16 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-17 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-18 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-19 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-20 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-21 }
+          - { os: ubuntu-26.04, arch: x86, compiler: clang-22 }
+          - { os: ubuntu-24.04, arch: x86, compiler: llvm-14 }
+          - { os: ubuntu-24.04, arch: x86, compiler: llvm-16 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-17 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-18 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-19 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-20 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-21 }
+          - { os: ubuntu-26.04, arch: x86, compiler: llvm-22 }
 
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
 
     steps:
