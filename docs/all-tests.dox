@@ -13,6 +13,8 @@ than useful test.
 @subpage test-selftest - A set of sanity tests of the framework environment
 and functionality.
 
+@subpage test-stubriscv - A minimal RISC-V stub, checking the
+toolchain, the build system and the guest image layout.
 
 @section index-functional Functional tests
 

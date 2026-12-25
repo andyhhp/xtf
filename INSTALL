@@ -4,4 +4,12 @@ Build requirements:
  - GNU Make >= 3.81
  - GNU compatible compiler, capable of:
    -std=gnu99
-   -m64 and -m32
+   -m64 and -m32, for x86
+   -march=rv64imac and -mabi=lp64, for RISC-V
+
+Target architecture:
+ - Selected with ARCH= (e.g. x86_64, riscv64), which defaults to the build
+   host's, as reported by `uname -m`.
+ - Building for an architecture different from the host's needs
+   CROSS_COMPILE=, set to the prefix of a matching toolchain, e.g.:
+     make ARCH=riscv64 CROSS_COMPILE=riscv64-linux-gnu-

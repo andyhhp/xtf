@@ -68,6 +68,7 @@ SECTIONS
         } :text
 
         .bss : {
+        __start_bss = .;
                 *(.bss)
         . = ALIGN(PAGE_SIZE);
                 *(.bss.page_aligned)
@@ -92,8 +93,9 @@ ASSERT(IS_ALIGNED(__start_user_text, PAGE_SIZE), "__start_user_text misaligned")
 ASSERT(IS_ALIGNED(__end_user_text,   PAGE_SIZE), "__end_user_text misaligned");
 ASSERT(IS_ALIGNED(__start_user_data, PAGE_SIZE), "__start_user_data misaligned");
 ASSERT(IS_ALIGNED(__end_user_data,   PAGE_SIZE), "__end_user_data misaligned");
-ASSERT(IS_ALIGNED(__start_user_bss,  PAGE_SIZE), "__start_user_data misaligned");
-ASSERT(IS_ALIGNED(__end_user_bss,    PAGE_SIZE), "__end_user_data misaligned");
+ASSERT(IS_ALIGNED(__start_bss,       PAGE_SIZE), "__start_bss misaligned");
+ASSERT(IS_ALIGNED(__start_user_bss,  PAGE_SIZE), "__start_user_bss misaligned");
+ASSERT(IS_ALIGNED(__end_user_bss,    PAGE_SIZE), "__end_user_bss misaligned");
 
 /* Architecture may provide any extra asserts. */
 #define LINKER_FOOTER

@@ -1,23 +1,34 @@
+# Architecture independent/common configuration
+
+# Target architecture: ARCH= (e.g. x86_64), defaulting to the build
+# host's (uname -m). SRCARCH names its arch/ and build/ directory.
+SUPPORTED_ARCH := x86 riscv
+ARCH := $(or $(ARCH),$(shell uname -m))
+SRCARCH := $(shell echo '$(ARCH)' | \
+    sed -e 's/x86.*/x86/' -e 's/amd64/x86/' -e 's/riscv64/riscv/')
+ifeq ($(filter $(SRCARCH),$(SUPPORTED_ARCH)),)
+$(error Architecture '$(ARCH)' not supported)
+endif
+
+ARCH_PATH  := $(ROOT)/arch/$(SRCARCH)
+BUILD_PATH := $(ROOT)/build/$(SRCARCH)
+
 ALL_CATEGORIES     := special functional xsa utility in-development
 
-ALL_ENVIRONMENTS   := pv64 pv32pae hvm64 hvm32pae hvm32pse hvm32
+ALL_ENVIRONMENTS   := pv64 pv32pae hvm64 hvm32pae hvm32pse hvm32 riscv64
 
 PV_ENVIRONMENTS    := $(filter pv%,$(ALL_ENVIRONMENTS))
 HVM_ENVIRONMENTS   := $(filter hvm%,$(ALL_ENVIRONMENTS))
-32BIT_ENVIRONMENTS := $(filter pv32% hvm32%,$(ALL_ENVIRONMENTS))
-64BIT_ENVIRONMENTS := $(filter pv64% hvm64%,$(ALL_ENVIRONMENTS))
-
-# $(env)_guest => pv or hvm mapping
-$(foreach env,$(PV_ENVIRONMENTS),$(eval $(env)_guest := pv))
-$(foreach env,$(HVM_ENVIRONMENTS),$(eval $(env)_guest := hvm))
-
-# $(env)_arch => x86_32/64 mapping
-$(foreach env,$(32BIT_ENVIRONMENTS),$(eval $(env)_arch := x86_32))
-$(foreach env,$(64BIT_ENVIRONMENTS),$(eval $(env)_arch := x86_64))
 
 comma := ,
 
-COMMON_FLAGS := -pipe -nostdinc -I$(ROOT)/include -I$(ROOT)/arch/x86/include -MMD -MP
+COMMON_FLAGS := -pipe -nostdinc -fno-pic -I$(ROOT)/include -I$(ARCH_PATH)/include -MMD -MP
+
+# Clang is a cross compiler on its own: when used with a GNU CROSS_COMPILE
+# toolchain, give it the matching target.
+ifneq ($(and $(CROSS_COMPILE),$(findstring clang,$(CC))),)
+COMMON_FLAGS += --target=$(notdir $(CROSS_COMPILE:%-=%))
+endif
 
 cc-option = $(shell if [ -z "`echo 'int p=1;' | $(CC) $(1) -c -o /dev/null -x c - 2>&1`" ]; \
 			then echo y; else echo n; fi)
@@ -34,26 +45,21 @@ LDFLAGS-$(call ld-option,--warn-rwx-segments) += --no-warn-rwx-segments
 
 COMMON_AFLAGS := $(COMMON_FLAGS) $(COMMON_AFLAGS-y)
 COMMON_CFLAGS := $(COMMON_FLAGS) $(COMMON_CFLAGS-y)
+
+# Include architecture specific configuration
+include $(BUILD_PATH)/arch.mk
+
 COMMON_CFLAGS += -Wall -Wextra -Werror -std=gnu99 -Wstrict-prototypes -O3 -g
 COMMON_CFLAGS += -fno-common -fno-asynchronous-unwind-tables -fno-strict-aliasing
-COMMON_CFLAGS += -fno-stack-protector -fno-pic -ffreestanding
-COMMON_CFLAGS += -mno-red-zone -mno-sse
+COMMON_CFLAGS += -fno-stack-protector -ffreestanding
 COMMON_CFLAGS += -Wno-unused-parameter -Winline
-
-COMMON_AFLAGS-x86_32 := -m32
-COMMON_AFLAGS-x86_64 := -m64
-
-COMMON_CFLAGS-x86_32 := -m32 -mregparm=3
-COMMON_CFLAGS-x86_64 := -m64
-
-defcfg-pv    := $(ROOT)/config/default-pv.cfg.in
-defcfg-hvm   := $(ROOT)/config/default-hvm.cfg.in
 
 obj-perbits :=
 obj-perenv  :=
-include $(ROOT)/build/files.mk
 
-# Run once per environment to set up some common bits & pieces
+include $(BUILD_PATH)/files.mk
+
+# Set up some common bits and pieces for specified environment
 define PERENV_setup
 
 AFLAGS_$($(1)_arch) := $$(COMMON_AFLAGS) $$(COMMON_AFLAGS-$($(1)_arch))
@@ -62,7 +68,7 @@ CFLAGS_$($(1)_arch) := $$(COMMON_CFLAGS) $$(COMMON_CFLAGS-$($(1)_arch))
 AFLAGS_$(1) := $$(AFLAGS_$($(1)_arch)) $$(COMMON_AFLAGS-$(1)) -DCONFIG_ENV_$(1) -include arch/config.h
 CFLAGS_$(1) := $$(CFLAGS_$($(1)_arch)) $$(COMMON_CFLAGS-$(1)) -DCONFIG_ENV_$(1) -include arch/config.h
 
-link-$(1) := $(ROOT)/arch/x86/link-$(1).lds
+link-$(1) := $(ARCH_PATH)/link-$(1).lds
 
 LDFLAGS_$(1) := -T $$(link-$(1)) -nostdlib $(LDFLAGS-y)
 
@@ -93,7 +99,7 @@ DEPS-$(1) = \
 
 endef
 
-$(foreach env,$(ALL_ENVIRONMENTS),$(eval $(call PERENV_setup,$(env))))
+$(foreach env,$(ARCH_ENVS),$(eval $(call PERENV_setup,$(env))))
 
 define move-if-changed
 	if ! cmp -s $(1) $(2); then mv -f $(1) $(2); else rm -f $(1); fi
